@@ -23,7 +23,7 @@
                     <textarea id="{{ $category }}" name="{{ $category }}[]" rows="4"
                         class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white font-mono focus:ring-2 focus:ring-indigo-500"
                         placeholder="One skill per line">{{ implode("\n", $skills->$category ?? []) }}</textarea>
-                    <p class="text-xs text-gray-400 mt-1">One skill per line.</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">One skill per line.</p>
                 </div>
             @endforeach
         </div>

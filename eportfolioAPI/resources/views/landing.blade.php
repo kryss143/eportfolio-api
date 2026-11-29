@@ -9,15 +9,15 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        {{-- Injects the generated font-face rules and preloads for Instrument Sans.
+             Without this the family is declared in the theme but never served, so
+             every page silently fell back to the system sans. --}}
+        {{ Vite::fonts() }}
         @vite(['resources/css/app.css', 'resources/css/landing.css'])
     @endif
-    <style>
-        html { scroll-behavior: smooth; }
-        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
-    </style>
 </head>
 <body class="bg-gray-950 text-gray-100 antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white">Skip to content</a>
 
     {{-- Nav --}}
     <nav class="fixed top-0 w-full z-50 bg-gray-950/80 backdrop-blur-md border-b border-gray-800/50">
@@ -32,6 +32,8 @@
         </div>
     </nav>
 
+    <main id="main">
+
     {{-- Hero --}}
     <section class="min-h-screen flex items-center justify-center px-6 pt-14">
         <div class="max-w-3xl text-center">
@@ -43,17 +45,28 @@
                 Building full-stack<br>
                 <span class="text-indigo-400">web applications</span>
             </h1>
-            <p class="mt-6 text-lg text-gray-400 max-w-xl mx-auto leading-relaxed">
-                {{ $experience['position'] ?? 'Full-Stack Developer' }} with {{ $experience['yearsOfExperience'] ?? 2 }}+ years of experience. I build
-                {{ $experience['soloProjects'] ?? 2 }} solo and {{ $experience['collabProjects'] ?? 2 }} collaborative projects across frontend, backend, and deployment.
-            </p>
+            @php
+                // Never invent a figure: a missing year or project count is left out of
+                // the sentence instead of defaulting to a plausible-looking number.
+                $heroRole = $experience['position'] ?? 'Full-Stack Developer';
+                $heroYears = $experience['yearsOfExperience'] ?? null;
+                $heroCounts = array_values(array_filter([
+                    ($experience['soloProjects'] ?? null) !== null ? $experience['soloProjects'].' solo' : null,
+                    ($experience['collabProjects'] ?? null) !== null ? $experience['collabProjects'].' collaborative' : null,
+                ]));
+                $heroIntro = $heroRole.($heroYears ? ' with '.$heroYears.'+ years of experience' : '').'.';
+                $heroBuild = count($heroCounts)
+                    ? 'I build '.implode(' and ', $heroCounts).' projects across frontend, backend, and deployment.'
+                    : '';
+            @endphp
+            <p class="mt-6 text-lg text-gray-400 max-w-xl mx-auto leading-relaxed">{{ $heroIntro }} {{ $heroBuild }}</p>
 
             {{-- Metrics --}}
             <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
                 @foreach ($metrics as $metric)
                     <div class="p-4 bg-gray-900/50 border border-gray-800 rounded-xl">
                         <div class="text-2xl font-bold tabular-nums text-white">{{ number_format($metric['value']) }}{{ $metric['suffix'] ?? '' }}</div>
-                        <div class="text-xs text-gray-500 mt-1">{{ $metric['label'] }}</div>
+                        <div class="text-xs text-gray-400 mt-1">{{ $metric['label'] }}</div>
                     </div>
                 @endforeach
             </div>
@@ -74,15 +87,32 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                @foreach ($projects as $project)
-                    <div class="group bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-gray-700 transition-all fade-in">
+                @forelse ($projects as $project)
+                    @php
+                        // Screenshots live in the frontend's public dir and are not part of
+                        // this repo, so only emit an <img> when the file is really there.
+                        // The gradient plate is the honest fallback, never a broken image.
+                        $shot = $project['image'] ?? null;
+                        $shotPath = $shot ? ltrim(preg_replace('#^\./#', '', $shot), '/') : null;
+                        $hasShot = $shotPath && file_exists(public_path($shotPath));
+                    @endphp
+                    <div class="group bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-gray-700 transition-colors reveal">
                         <div class="h-48 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 flex items-center justify-center relative overflow-hidden">
-                            <div class="text-4xl font-bold text-gray-800">{{ substr($project['title'], 0, 1) }}</div>
+                            @if ($hasShot)
+                                <img src="{{ asset($shotPath) }}" alt="{{ $project['title'] }} screenshot"
+                                    class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async">
+                            @else
+                                <div class="text-4xl font-bold text-gray-600" aria-hidden="true">{{ substr($project['title'], 0, 1) }}</div>
+                            @endif
                             @if (($project['status'] ?? null) === 'in-progress')
-                                <span class="absolute top-3 right-3 px-2 py-0.5 bg-amber-500/20 text-amber-400 text-xs rounded-full border border-amber-500/30">In Progress</span>
+                                <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2 py-0.5 bg-amber-500/20 text-amber-400 text-xs rounded-full border border-amber-500/30">
+                                    <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>In progress
+                                </span>
                             @endif
                             @if ($project['featured'] ?? false)
-                                <span class="absolute top-3 left-3 px-2 py-0.5 bg-indigo-500/20 text-indigo-400 text-xs rounded-full border border-indigo-500/30">Featured</span>
+                                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2 py-0.5 bg-sky-500/20 text-sky-400 text-xs rounded-full border border-sky-500/30">
+                                    <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>Featured
+                                </span>
                             @endif
                         </div>
                         <div class="p-6">
@@ -93,7 +123,7 @@
                                     <span class="px-2 py-0.5 bg-gray-800 text-gray-300 text-xs rounded-md">{{ $tech }}</span>
                                 @endforeach
                                 @if (count($project['technologies'] ?? []) > 4)
-                                    <span class="px-2 py-0.5 text-gray-500 text-xs">+{{ count($project['technologies']) - 4 }}</span>
+                                    <span class="px-2 py-0.5 text-gray-400 text-xs">+{{ count($project['technologies']) - 4 }}</span>
                                 @endif
                             </div>
                             <div class="flex items-center gap-3 text-sm">
@@ -112,7 +142,9 @@
                             </div>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <p class="text-sm text-gray-400">No projects are published yet.</p>
+                @endforelse
             </div>
         </div>
     </section>
@@ -142,13 +174,17 @@
                 </div>
             @endif
 
+            @if (empty($skills) && $groupedSkills->isEmpty())
+                <p class="text-sm text-gray-400">No skills are published yet.</p>
+            @endif
+
             {{-- Tech skill icons --}}
             @if ($groupedSkills->count() > 0)
                 <div class="mt-12">
                     <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-6">Tech Stack</h3>
                     @foreach ($groupedSkills as $category => $catSkills)
                         <div class="mb-6">
-                            <h4 class="text-xs text-gray-500 uppercase tracking-wider mb-3 capitalize">{{ $category }}</h4>
+                            <h4 class="text-xs text-gray-400 uppercase tracking-wider mb-3 capitalize">{{ $category }}</h4>
                             <div class="flex flex-wrap gap-3">
                                 @foreach ($catSkills as $skill)
                                     @php
@@ -182,33 +218,34 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                @foreach ($blogs as $blog)
-                    <article class="bg-gray-900/50 border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-all fade-in">
-                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+                @forelse ($blogs as $blog)
+                    <article class="bg-gray-900/50 border border-gray-800 rounded-xl p-6 hover:border-gray-700 transition-colors reveal">
+                        <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
                             {{-- Bug #4 (2026-09-25): Carbon::parse(null) returns "now", so
                                  a missing date rendered as today. Guard it. --}}
                             @if (! empty($blog['date']))
-                                <time>{{ \Carbon\Carbon::parse($blog['date'])->format('M d, Y') }}</time>
+                                <time class="tabular-nums">{{ \Carbon\Carbon::parse($blog['date'])->format('M d, Y') }}</time>
                                 <span>·</span>
                             @endif
                             <span>{{ $blog['readTime'] }}</span>
                         </div>
                         <h3 class="font-semibold mb-2 leading-snug">{{ $blog['title'] }}</h3>
                         <p class="text-sm text-gray-400 leading-relaxed">{{ Str::limit($blog['excerpt'], 100) }}</p>
-                        <div class="mt-4">
-                            <span class="text-sm text-indigo-400 hover:text-indigo-300 transition-colors">Read more →</span>
-                        </div>
                     </article>
-                @endforeach
+                @empty
+                    <p class="text-sm text-gray-400">No posts are published yet.</p>
+                @endforelse
             </div>
         </div>
     </section>
 
+    </main>
+
     {{-- Footer --}}
     <footer class="py-12 px-6 border-t border-gray-800/50">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="text-sm text-gray-500">© {{ date('Y') }} Kryss. Built with Laravel + Tailwind CSS.</p>
-            <div class="flex items-center gap-4 text-sm text-gray-500">
+            <p class="text-sm text-gray-400">© {{ date('Y') }} Kryss. Built with Laravel + Tailwind CSS.</p>
+            <div class="flex items-center gap-4 text-sm text-gray-400">
                 <a href="{{ route('admin.login') }}" class="hover:text-white transition-colors">Admin</a>
                 <a href="/docs" class="hover:text-white transition-colors">API Docs</a>
             </div>
@@ -216,11 +253,26 @@
     </footer>
 
     <script>
-        // Fade-in on scroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        // Reveal cards as they enter the viewport. The hidden state is armed here,
+        // never in the markup: if this script fails, is blocked, or the visitor
+        // prefers reduced motion, the cards are visible from the start.
+        (function () {
+            if (! ('IntersectionObserver' in window)) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (! entry.isIntersecting) return;
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(function (el) {
+                el.classList.add('reveal-armed');
+                observer.observe(el);
+            });
+        })();
     </script>
 </body>
 </html>

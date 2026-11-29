@@ -23,7 +23,7 @@
                             <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">{{ $skill }}</span>
                         @endforeach
                         @if (count($skills->$category ?? []) === 0)
-                            <span class="text-xs text-gray-400">No skills in this category.</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">No skills in this category.</span>
                         @endif
                     </div>
                 </div>

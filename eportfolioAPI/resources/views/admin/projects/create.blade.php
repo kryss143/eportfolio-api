@@ -63,7 +63,7 @@
                     <label for="priority" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Homepage Priority</label>
                     <input type="number" id="priority" name="priority" value="{{ old('priority', 0) }}" min="0"
                         class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
-                    <p class="text-xs text-gray-400 mt-1">Lower numbers appear first on the homepage. Leave blank for no priority.</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Lower numbers appear first on the homepage. Leave blank for no priority.</p>
                 </div>
             </div>
         </div>
@@ -88,7 +88,7 @@
                 <label for="image" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Project Image</label>
                 <input type="file" id="image" name="image" accept="image/*"
                     class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 dark:file:bg-indigo-900/30 dark:file:text-indigo-300 hover:file:bg-indigo-100">
-                <p class="text-xs text-gray-400 mt-1">Max 2MB. JPG, PNG, or WebP.</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Max 2MB. JPG, PNG, or WebP.</p>
             </div>
         </div>
 
@@ -105,7 +105,7 @@
                     class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 mb-2">
                 <input type="text" name="technologies[]" value="{{ old('technologies.3') }}" placeholder="e.g. PostgreSQL"
                     class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
-                <p class="text-xs text-gray-400 mt-1">Add each technology on a separate line.</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Add each technology on a separate line.</p>
             </div>
 
             <div>
@@ -116,7 +116,7 @@
                     class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 mb-2">
                 <input type="text" name="metrics[]" value="{{ old('metrics.2') }}" placeholder="e.g. Full CRUD across 3 entity types"
                     class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
-                <p class="text-xs text-gray-400 mt-1">Key metrics or highlights for this project.</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Key metrics or highlights for this project.</p>
             </div>
         </div>
 

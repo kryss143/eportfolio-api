@@ -69,7 +69,7 @@
                     <label for="priority" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Homepage Priority</label>
                     <input type="number" id="priority" name="priority" value="{{ old('priority', $project->priority ?? 0) }}" min="0"
                         class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
-                    <p class="text-xs text-gray-400 mt-1">Lower numbers appear first on the homepage. Leave blank for no priority.</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Lower numbers appear first on the homepage. Leave blank for no priority.</p>
                 </div>
             </div>
         </div>
@@ -95,7 +95,7 @@
                     <img src="{{ Storage::disk('public')->url($project->image) }}" alt="Current image" class="w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-gray-700">
                     <div>
                         <p class="text-sm font-medium">Current image</p>
-                        <p class="text-xs text-gray-400">Upload a new one to replace it.</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Upload a new one to replace it.</p>
                     </div>
                 </div>
             @endif

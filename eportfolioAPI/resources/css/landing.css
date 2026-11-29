@@ -1,24 +1,38 @@
-@import "tailwindcss";
-
-/* Dark mode is class-based: a `dark` class on <html> toggled at runtime. */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* Tabular numerals for stat counters */
-.tabular-nums {
-    font-variant-numeric: tabular-nums;
-}
+/*
+ * Landing-only styles.
+ *
+ * Tailwind (and the theme inside it, including the Instrument Sans stack) is
+ * built from resources/css/app.css, which already scans every Blade view. This
+ * file deliberately does not import Tailwind again: that second import shipped
+ * its own preflight and its own :root --font-sans, which replaced the design
+ * system's typeface on every landing page render.
+ */
 
 /* Smooth scroll offset for fixed nav */
 html {
     scroll-padding-top: 3.5rem;
 }
 
-/* Pulse animation for availability dot */
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
+/* Card reveal. The hidden state only exists once the script arms it, so a
+   failed or blocked script leaves the work visible instead of blank. */
+.reveal-armed {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease,
+        border-color 150ms ease;
 }
 
-.animate-pulse {
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+.reveal-armed.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-armed {
+        opacity: 1;
+        transform: none;
+        transition: border-color 150ms ease;
+    }
 }

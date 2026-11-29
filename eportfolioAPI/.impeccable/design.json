@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T22:55:59Z",
+  "title": "Design System: Kryss ePortfolio",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Signal Indigo",
+        "canonical": "oklch(51.1% 0.262 276.966)",
+        "tonalRamp": [
+          "oklch(25.7% 0.09 281.288)",
+          "oklch(35.9% 0.144 278.697)",
+          "oklch(39.8% 0.195 277.366)",
+          "oklch(45.7% 0.24 277.023)",
+          "oklch(51.1% 0.262 276.966)",
+          "oklch(58.5% 0.233 277.117)",
+          "oklch(67.3% 0.182 276.935)",
+          "oklch(78.5% 0.115 274.713)"
+        ]
+      },
+      "primary-strong": {
+        "role": "primary",
+        "displayName": "Signal Indigo Deep",
+        "canonical": "oklch(45.7% 0.24 277.023)",
+        "tonalRamp": [
+          "oklch(25.7% 0.09 281.288)",
+          "oklch(35.9% 0.144 278.697)",
+          "oklch(39.8% 0.195 277.366)",
+          "oklch(45.7% 0.24 277.023)",
+          "oklch(51.1% 0.262 276.966)",
+          "oklch(58.5% 0.233 277.117)",
+          "oklch(67.3% 0.182 276.935)",
+          "oklch(78.5% 0.115 274.713)"
+        ]
+      },
+      "primary-soft": {
+        "role": "primary",
+        "displayName": "Signal Indigo Light",
+        "canonical": "oklch(67.3% 0.182 276.935)",
+        "tonalRamp": [
+          "oklch(25.7% 0.09 281.288)",
+          "oklch(35.9% 0.144 278.697)",
+          "oklch(39.8% 0.195 277.366)",
+          "oklch(45.7% 0.24 277.023)",
+          "oklch(51.1% 0.262 276.966)",
+          "oklch(58.5% 0.233 277.117)",
+          "oklch(67.3% 0.182 276.935)",
+          "oklch(78.5% 0.115 274.713)"
+        ]
+      },
+      "primary-wash": {
+        "role": "primary",
+        "displayName": "Signal Wash",
+        "canonical": "oklch(96.2% 0.018 272.314)",
+        "tonalRamp": [
+          "oklch(35.9% 0.144 278.697)",
+          "oklch(51.1% 0.262 276.966)",
+          "oklch(67.3% 0.182 276.935)",
+          "oklch(78.5% 0.115 274.713)",
+          "oklch(87% 0.065 274.039)",
+          "oklch(93% 0.034 272.788)",
+          "oklch(96.2% 0.018 272.314)",
+          "oklch(98% 0.008 272)"
+        ]
+      },
+      "obsidian": {
+        "role": "neutral",
+        "displayName": "Obsidian",
+        "canonical": "oklch(13% 0.028 261.692)",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(70.7% 0.022 261.325)",
+          "oklch(87.2% 0.01 258.338)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(21% 0.034 264.665)",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(70.7% 0.022 261.325)",
+          "oklch(87.2% 0.01 258.338)"
+        ]
+      },
+      "slate-surface": {
+        "role": "neutral",
+        "displayName": "Slate Surface",
+        "canonical": "oklch(27.8% 0.033 256.848)",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(70.7% 0.022 261.325)",
+          "oklch(87.2% 0.01 258.338)"
+        ]
+      },
+      "ash-border": {
+        "role": "neutral",
+        "displayName": "Ash Border",
+        "canonical": "oklch(37.3% 0.034 259.733)",
+        "tonalRamp": [
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(70.7% 0.022 261.325)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(92.8% 0.006 264.531)"
+        ]
+      },
+      "ash-muted": {
+        "role": "neutral",
+        "displayName": "Ash Muted",
+        "canonical": "oklch(55.1% 0.027 264.364)",
+        "tonalRamp": [
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(70.7% 0.022 261.325)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "ash-faint": {
+        "role": "neutral",
+        "displayName": "Ash Faint",
+        "canonical": "oklch(70.7% 0.022 261.325)",
+        "tonalRamp": [
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(70.7% 0.022 261.325)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(92.8% 0.006 264.531)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(21% 0.034 264.665)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(70.7% 0.022 261.325)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(92.8% 0.006 264.531)",
+          "oklch(96.7% 0.003 264.542)",
+          "#ffffff"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "oklch(96.7% 0.003 264.542)",
+        "tonalRamp": [
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(70.7% 0.022 261.325)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(92.8% 0.006 264.531)",
+          "oklch(96.7% 0.003 264.542)",
+          "oklch(98.5% 0.002 247.839)"
+        ]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Verdant",
+        "canonical": "oklch(59.6% 0.145 163.225)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(69.6% 0.17 162.48)",
+          "oklch(84.5% 0.143 164.978)",
+          "oklch(90.5% 0.093 164.15)"
+        ]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Amber Signal",
+        "canonical": "oklch(76.9% 0.188 70.08)",
+        "tonalRamp": [
+          "oklch(27.9% 0.077 45.635)",
+          "oklch(41.4% 0.112 45.904)",
+          "oklch(47.3% 0.137 46.201)",
+          "oklch(55.5% 0.163 48.998)",
+          "oklch(66.6% 0.179 58.318)",
+          "oklch(76.9% 0.188 70.08)",
+          "oklch(82.8% 0.189 84.429)",
+          "oklch(92.4% 0.12 95.746)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Ledger Red",
+        "canonical": "oklch(57.7% 0.245 27.325)",
+        "tonalRamp": [
+          "oklch(25.8% 0.092 26.042)",
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(44.4% 0.177 26.899)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(63.7% 0.237 25.331)",
+          "oklch(70.4% 0.191 22.216)",
+          "oklch(88.5% 0.062 18.334)"
+        ]
+      },
+      "info": {
+        "role": "tertiary",
+        "displayName": "Sky Note",
+        "canonical": "oklch(58.8% 0.158 241.966)",
+        "tonalRamp": [
+          "oklch(29.3% 0.066 243.157)",
+          "oklch(44.3% 0.11 240.79)",
+          "oklch(50% 0.134 242.749)",
+          "oklch(58.8% 0.158 241.966)",
+          "oklch(68.5% 0.169 237.323)",
+          "oklch(74.6% 0.16 232.661)",
+          "oklch(90.1% 0.058 230.902)",
+          "oklch(95.1% 0.026 236.824)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Landing hero only; 2.25rem / 3rem / 3.75rem across breakpoints." },
+      "headline": { "displayName": "Headline", "purpose": "Landing section titles." },
+      "title": { "displayName": "Title", "purpose": "Admin page headings and panel titles." },
+      "body": { "displayName": "Body", "purpose": "Default size for admin UI and landing card copy." },
+      "lead": { "displayName": "Lead", "purpose": "Hero supporting paragraph, capped at 36rem." },
+      "label": { "displayName": "Label", "purpose": "Table headers, sidebar section heads, pills, uppercase and tracked." }
+    },
+    "shadows": [
+      { "name": "menu-lift", "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)", "purpose": "Account dropdown in the admin header; the only real shadow in the system." },
+      { "name": "input-inset", "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)", "purpose": "Login card resting elevation, where no surrounding panel does the separating." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Pulse on the availability dot." },
+      { "name": "transition-colors", "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Hover and focus colour changes on buttons, links, borders." },
+      { "name": "drawer-slide", "value": "200ms cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Admin sidebar drawer below 1024px; disabled under prefers-reduced-motion." },
+      { "name": "fade-in", "value": "600ms ease", "purpose": "Landing cards revealing on scroll via IntersectionObserver (opacity + 20px translateY)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one committed action on a screen: 36px tall, 8px radius, Signal Indigo.",
+      "html": "<button class=\"ds-btn-primary\">Add project</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; height: 36px; padding: 0 1rem; border: none; border-radius: 0.5rem; background: oklch(51.1% 0.262 276.966); color: #ffffff; font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: oklch(45.7% 0.24 277.023); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(58.5% 0.233 277.117); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Outline companion for a secondary action in the same toolbar row.",
+      "html": "<button class=\"ds-btn-secondary\">Filter</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; height: 36px; padding: 0 0.75rem; border: 1px solid oklch(87.2% 0.01 258.338); border-radius: 0.5rem; background: transparent; color: oklch(37.3% 0.034 259.733); font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-secondary:hover { background: oklch(96.7% 0.003 264.542); } .ds-btn-secondary:focus-visible { outline: 2px solid oklch(58.5% 0.233 277.117); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Full-width field with a hairline stroke and an indigo focus ring; label sits above.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Title <span class=\"ds-req\">*</span></span><input class=\"ds-input\" type=\"text\" placeholder=\"Property Management System\"></label>",
+      "css": ".ds-field { display: block; font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; } .ds-field-label { display: block; margin-bottom: 0.25rem; font-size: 0.875rem; font-weight: 500; color: oklch(37.3% 0.034 259.733); } .ds-req { color: oklch(63.7% 0.237 25.331); } .ds-input { width: 100%; padding: 0.5rem 0.75rem; border: 1px solid oklch(87.2% 0.01 258.338); border-radius: 0.5rem; background: #ffffff; color: oklch(21% 0.034 264.665); font-family: inherit; font-size: 0.875rem; transition: border-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: oklch(70.7% 0.022 261.325); } .ds-input:focus { outline: none; border-color: oklch(51.1% 0.262 276.966); box-shadow: 0 0 0 2px oklch(58.5% 0.233 277.117); }"
+    },
+    {
+      "name": "Sidebar Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Admin navigation row; the active row takes the indigo wash.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item is-active\" href=\"#\">Overview</a><a class=\"ds-nav-item\" href=\"#\">Projects</a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 0.25rem; width: 15rem; padding: 0.5rem; background: #ffffff; font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; } .ds-nav-item { display: block; padding: 0.5rem 0.75rem; border-radius: 0.5rem; color: oklch(37.3% 0.034 259.733); font-size: 0.875rem; text-decoration: none; transition: background-color 150ms; } .ds-nav-item:hover { background: oklch(96.7% 0.003 264.542); } .ds-nav-item.is-active { background: oklch(96.2% 0.018 272.314); color: oklch(45.7% 0.24 277.023); font-weight: 500; } .ds-nav-item:focus-visible { outline: 2px solid oklch(58.5% 0.233 277.117); outline-offset: 2px; }"
+    },
+    {
+      "name": "KPI Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Dashboard stat panel: hairline border, no shadow, tabular figure.",
+      "html": "<div class=\"ds-kpi\"><div class=\"ds-kpi-label\">Projects</div><div class=\"ds-kpi-value\">5</div><div class=\"ds-kpi-note\">4 built, 1 in progress</div></div>",
+      "css": ".ds-kpi { padding: 1rem; border: 1px solid oklch(92.8% 0.006 264.531); border-radius: 0.75rem; background: #ffffff; font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; } .ds-kpi-label { font-size: 0.875rem; color: oklch(55.1% 0.027 264.364); } .ds-kpi-value { margin-top: 0.25rem; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; color: oklch(21% 0.034 264.665); } .ds-kpi-note { margin-top: 0.25rem; font-size: 0.875rem; color: oklch(55.1% 0.027 264.364); }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Status badge: tinted border, 10% wash, currentColor dot so colour and word never disagree.",
+      "html": "<span class=\"ds-pill ds-pill-success\"><span class=\"ds-pill-dot\"></span>Built</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.125rem 0.5rem; border: 1px solid oklch(59.6% 0.145 163.225 / 0.3); border-radius: 9999px; background: oklch(69.6% 0.17 162.48 / 0.1); color: oklch(50.8% 0.118 165.612); font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; line-height: 1.25; } .ds-pill-dot { width: 0.375rem; height: 0.375rem; border-radius: 9999px; background: currentColor; }"
+    },
+    {
+      "name": "Landing Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Signature public card: 16px radius, 50% graphite fill, indigo/purple thumbnail wash, border lifts on hover.",
+      "html": "<article class=\"ds-project\"><div class=\"ds-project-thumb\"><span class=\"ds-project-initial\">P</span><span class=\"ds-project-flag\">Featured</span></div><div class=\"ds-project-body\"><h3 class=\"ds-project-title\">Property Management System</h3><p class=\"ds-project-desc\">Multi-tenant property platform for landlords with role-gated dashboards.</p><div class=\"ds-project-tags\"><span class=\"ds-tag\">React</span><span class=\"ds-tag\">Supabase</span></div><a class=\"ds-project-link\" href=\"#\">Live demo</a></div></article>",
+      "css": ".ds-project { overflow: hidden; border: 1px solid oklch(27.8% 0.033 256.848); border-radius: 1rem; background: oklch(21% 0.034 264.665 / 0.5); font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; transition: border-color 150ms, opacity 600ms, transform 600ms; } .ds-project:hover { border-color: oklch(37.3% 0.034 259.733); } .ds-project-thumb { position: relative; display: flex; align-items: center; justify-content: center; height: 12rem; background: linear-gradient(to bottom right, oklch(58.5% 0.233 277.117 / 0.1), oklch(62.7% 0.265 303.9 / 0.1)); } .ds-project-initial { font-size: 2.25rem; font-weight: 700; color: oklch(27.8% 0.033 256.848); } .ds-project-flag { position: absolute; top: 0.75rem; left: 0.75rem; padding: 0.125rem 0.5rem; border: 1px solid oklch(58.5% 0.233 277.117 / 0.3); border-radius: 9999px; background: oklch(58.5% 0.233 277.117 / 0.2); color: oklch(67.3% 0.182 276.935); font-size: 0.6875rem; } .ds-project-body { padding: 1.5rem; } .ds-project-title { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 600; color: oklch(96.7% 0.003 264.542); } .ds-project-desc { margin: 0 0 1rem; font-size: 0.875rem; line-height: 1.625; color: oklch(70.7% 0.022 261.325); } .ds-project-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-bottom: 1rem; } .ds-tag { padding: 0.125rem 0.5rem; border-radius: 0.375rem; background: oklch(27.8% 0.033 256.848); color: oklch(87.2% 0.01 258.338); font-size: 0.75rem; } .ds-project-link { font-size: 0.875rem; color: oklch(67.3% 0.182 276.935); text-decoration: none; transition: color 150ms; } .ds-project-link:hover { color: oklch(78.5% 0.115 274.713); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Working Ledger",
+    "overview": "This is a record of work kept by one person, shown to the world. Every number is real, every project links to something you can open, and every status says exactly what it is — built, in progress, degraded. The ledger idea governs structure: tabular figures, hairline rules, one accent doing the pointing, no decorative claim the content cannot back. It is an honest instrument panel, not a brochure.\n\nThe confidence is in the surface, not the copy. The public landing page runs dark and full-height, lets the hero own a whole viewport, and gives project cards room to breathe; the admin runs as a daylight workbench — light theme by default, optional dark — where density and speed matter more than drama. Those two registers share one palette and one geometry, so the owner never feels he is editing a different product than the one visitors see.\n\nRestraint is the ambition. There is a single accent hue (Signal Indigo), a single typeface (Instrument Sans), and depth comes from borders and tonal steps rather than shadows. What changes between registers is not the language but the exposure: the landing is allowed a bold, showcase hero; the admin is allowed only precision.",
+    "keyCharacteristics": [
+      "Dark showcase (obsidian/graphite) for the public page; light workbench (paper/mist) for the admin.",
+      "One accent: Signal Indigo. Semantic colours (emerald, amber, red, sky) appear only on status.",
+      "Hairline borders and tonal layering; flat at rest, shadows only on overlays.",
+      "Dense, tabular data at 0.875rem body size with tabular-nums on every figure.",
+      "0.5rem radius on controls, 0.75rem on cards and panels, 1rem on the landing project card."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Signal Indigo is the only non-semantic hue on any screen. Purple appears exactly once in the product — inside the project-card thumbnail gradient — and must not spread.", "section": "colors" },
+      { "name": "The Status-only Colour Rule", "body": "Emerald, amber, red and sky never decorate. If a colour is not describing state, it is Signal Indigo or a neutral.", "section": "colors" },
+      { "name": "The Tabular Figures Rule", "body": "Any figure that could change — counters, priorities, chart values, dates in a table — carries font-variant-numeric: tabular-nums. Numbers must not jump when content updates.", "section": "typography" },
+      { "name": "The No-Second-Typeface Rule", "body": "Weight and size carry emphasis. Adding a display serif, a monospace for \"technical\" flavour, or a mono for code blocks inside prose breaks the register.", "section": "typography" },
+      { "name": "The Border-Not-Boxshadow Rule", "body": "Panels separate with a 1px border (Ash Border at 30–50% on dark, gray-200 on light). If a card looks flat, the fix is a tonal step, not a shadow.", "section": "elevation" },
+      { "name": "The Overlay-only Shadow Rule", "body": "A shadow means \"this floats\": menus, modals, and nothing else.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every control in a row at 36px (h-9) and every panel at 0.75rem radius — the machined-strip look depends on it.",
+      "Do lift secondary text one step in dark mode (Ash Muted on light, Ash Faint on dark) instead of leaving it at the light-mode value.",
+      "Do use font-variant-numeric: tabular-nums on every figure that can change.",
+      "Do carry motion as colour/opacity/transform only: 150ms colour transitions, 200ms drawer slide with motion-reduce:transition-none, and the 0.6s fade-in reserved for landing cards entering the viewport.",
+      "Do put status in colour plus a word (\"Built\", \"In progress\", \"Degraded\"), never colour alone."
+    ],
+    "donts": [
+      "Don't rebuild this as Bootstrap-era admin: no 4px radius as the default everywhere, no beveled or gradient-filled buttons, no thick 2px table borders, no zebra-striped grey tables.",
+      "Don't add shadows to panels at rest; the border does that job.",
+      "Don't introduce a second accent hue for decoration — purple stays inside the project-card thumbnail gradient.",
+      "Don't use Signal Indigo (oklch(51.1% 0.262 276.966)) as text on Obsidian; step to Signal Indigo Light so the link remains legible.",
+      "Don't add motion that delays reading: no scroll-jacking, no parallax, no entrance animation in front of content the visitor came for."
+    ]
+  }
+}
