@@ -105,7 +105,7 @@ class InitDatabaseCommand extends Command
             return self::FAILURE;
         }
 
-        $seeder = new ContentSeeder();
+        $seeder = new ContentSeeder;
         $seeder->setCommand($this);
 
         try {

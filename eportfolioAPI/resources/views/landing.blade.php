@@ -210,7 +210,7 @@
             <p class="text-sm text-gray-500">© {{ date('Y') }} Kryss. Built with Laravel + Tailwind CSS.</p>
             <div class="flex items-center gap-4 text-sm text-gray-500">
                 <a href="{{ route('admin.login') }}" class="hover:text-white transition-colors">Admin</a>
-                <a href="/api/v1/projects" class="hover:text-white transition-colors">API</a>
+                <a href="/docs" class="hover:text-white transition-colors">API Docs</a>
             </div>
         </div>
     </footer>

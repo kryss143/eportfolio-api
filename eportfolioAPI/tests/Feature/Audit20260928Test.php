@@ -232,4 +232,26 @@ class Audit20260928Test extends TestCase
             'mock fallback must engage when the DSN points at a closed port'
         );
     }
+
+    public function test_blog_show_resolves_every_slug_the_degraded_list_serves(): void
+    {
+        $this->pinMongoDown();
+
+        $list = $this->getJson('/api/v1/blogs')->assertOk();
+        $slug = $list->json('data.0.slug');
+
+        $this->assertNotEmpty($slug, 'degraded list must expose a slug to link to');
+
+        $this->getJson('/api/v1/blogs/'.$slug)
+            ->assertOk()
+            ->assertHeader('X-Data-Source', 'mock')
+            ->assertJsonPath('data.slug', $slug);
+    }
+
+    public function test_work_history_404_carries_a_message(): void
+    {
+        $this->getJson('/api/v1/work-histories/64b7f0c2a1b2c3d4e5f60718')
+            ->assertNotFound()
+            ->assertJsonPath('message', 'Work history not found.');
+    }
 }

@@ -48,6 +48,7 @@ Then open:
 - `http://localhost:8000/` — portfolio landing page
 - `http://localhost:8000/admin/login` — admin panel (credentials from `.env`)
 - `http://localhost:8000/api/v1/projects` — public API
+- `http://localhost:8000/docs` — interactive API reference
 - `http://localhost:8000/up` — health check
 
 `AdminUserSeeder` refuses to create an account without `ADMIN_PASSWORD`, so a
@@ -85,8 +86,9 @@ GET /api/v1/work-histories         GET /api/v1/tech-skills/{category}
 GET /api/v1/work-histories/{id}
 ```
 
-- Human-readable reference: [`docs/api.md`](docs/api.md)
-- OpenAPI 3 schema: [`docs/openapi.yaml`](docs/openapi.yaml)
+- Interactive reference: `/docs`
+- Raw OpenAPI 3 schema: `/openapi.yaml` ([`docs/openapi.yaml`](docs/openapi.yaml))
+- Human-readable guide: [`docs/api.md`](docs/api.md)
 
 When MongoDB is unavailable (or a collection has never been seeded), the API
 serves the fallback content in `database/mock-data.json` and marks the

@@ -89,11 +89,9 @@ trait FallbackData
      * is reachable but has no data (collection empty) — i.e. exactly when the
      * list endpoints serve mock content (bug #10).
      *
-     * On a connection error the mock item is NOT served: the list endpoint
-     * would 404/fail for the same identifier, and mock ids ("p1", "b1") are
-     * not stable identifiers a client can rely on. This keeps list and detail
-     * endpoints consistent — no phantom detail pages for ids the list never
-     * exposes.
+     * On a connection error the mock item is looked up by the same key the
+     * caller uses (slug for blogs, id elsewhere), so every detail link the
+     * degraded list exposes keeps resolving instead of 404ing.
      */
     protected function withFallbackSingle(callable $dbCallback, string $mockCollection, string $key, string $value)
     {
@@ -126,11 +124,12 @@ trait FallbackData
 
             // Mongo unreachable: same condition as the list fallback —
             // serve the mock item so detail links from a mock list work.
-            // Use the stable 'id' key here too, so mock detail lookups
-            // (p1/b1) are consistent with the list path below.
+            // Look it up by the caller's key: hardcoding 'id' here made every
+            // slug-based detail (blogs) 404 even though the degraded list had
+            // just served that slug.
             DegradedMode::mark();
 
-            return $this->findMockItem($mockCollection, 'id', $value);
+            return $this->findMockItem($mockCollection, $key, $value);
         }
     }
 

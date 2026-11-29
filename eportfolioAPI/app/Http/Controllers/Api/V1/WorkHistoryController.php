@@ -35,7 +35,7 @@ class WorkHistoryController extends Controller
             $id
         );
 
-        abort_unless($workHistory, 404);
+        abort_unless($workHistory, 404, 'Work history not found.');
 
         return new WorkHistoryResource($workHistory);
     }

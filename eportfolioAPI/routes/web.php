@@ -15,6 +15,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('home');
 
+// API documentation: the raw OpenAPI spec and a browsable reference.
+Route::get('/openapi.yaml', fn () => response()->file(base_path('docs/openapi.yaml'), [
+    'Content-Type' => 'application/yaml',
+]))->name('openapi');
+
+Route::view('/docs', 'api-docs')->name('api-docs');
+
 // Admin auth (guest)
 Route::middleware('guest')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

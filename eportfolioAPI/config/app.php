@@ -56,6 +56,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Trusted Proxies
+    |--------------------------------------------------------------------------
+    |
+    | Comma-separated IPs/CIDRs of the reverse proxies allowed to set
+    | X-Forwarded-* headers. Only these peers may report the client IP that
+    | the login throttle keys on, so a public "*" lets anyone rotate
+    | X-Forwarded-For and reset the limiter.
+    |
+    | Loopback is the default because nginx forwards to php-fpm on 127.0.0.1
+    | inside the container. Add a hop only if you put another proxy in front.
+    |
+    */
+
+    'trusted_proxies' => env('TRUSTED_PROXIES', '127.0.0.1,::1'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
     |
