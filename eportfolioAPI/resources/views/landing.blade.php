@@ -151,9 +151,16 @@
                             <h4 class="text-xs text-gray-500 uppercase tracking-wider mb-3 capitalize">{{ $category }}</h4>
                             <div class="flex flex-wrap gap-3">
                                 @foreach ($catSkills as $skill)
+                                    @php
+                                        // Logo paths come from the frontend's public dir and are not
+                                        // shipped with this API repo, so a fresh clone would 404 on
+                                        // every icon. Only emit an <img> when the file is present;
+                                        // the label alone is the intended fallback.
+                                        $logo = $skill['logo'] ? ltrim(preg_replace('#^\./#', '', $skill['logo']), '/') : null;
+                                    @endphp
                                     <div class="flex items-center gap-2 px-3 py-2 bg-gray-900/50 border border-gray-800 rounded-lg hover:border-gray-700 transition-colors">
-                                        @if ($skill['logo'])
-                                            <img src="{{ $skill['logo'] }}" alt="" class="w-5 h-5" onerror="this.style.display='none'">
+                                        @if ($logo && file_exists(public_path($logo)))
+                                            <img src="{{ asset($logo) }}" alt="" class="w-5 h-5" onerror="this.style.display='none'">
                                         @endif
                                         <span class="text-sm text-gray-300">{{ $skill['label'] }}</span>
                                     </div>

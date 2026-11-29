@@ -5,13 +5,16 @@
 - PHP 8.3+
 - Composer
 - Node.js 18+
-- MongoDB (running locally or via Docker)
+- MongoDB 7+ (a local install, or the Compose service in the Quick Start below)
 - `ext-mongodb` PHP extension
 
 ## Quick Start
 
 ```bash
 cd eportfolio-api/eportfolioAPI
+
+# 0. Start MongoDB (skip if you already run one on 127.0.0.1:27017)
+docker compose up -d --wait mongo
 
 # 1. Install dependencies
 composer install
@@ -40,6 +43,23 @@ npm run build
 # 7. Start the server
 php artisan serve
 ```
+
+## Running the Tests
+
+`php artisan test` needs a reachable MongoDB, because the Feature suite creates and drops collections. The Compose service from step 0 is enough:
+
+```bash
+# Start MongoDB if it is not already running
+docker compose up -d --wait mongo
+
+# Full suite (Unit + Feature)
+php artisan test
+
+# Unit tests only (no database required)
+php artisan test --testsuite=Unit
+```
+
+Tests run against `MONGODB_DATABASE=eportfolio_testing` (pinned in `phpunit.xml`), so the `eportfolio` database you seed for development is never touched. `tests/TestCase.php` refuses to run if the database name is anything else. Stop the service with `docker compose down`; the data survives in the `mongo-data` volume.
 
 ## First Login
 

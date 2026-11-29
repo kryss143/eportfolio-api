@@ -1,0 +1,35 @@
+# Local MongoDB for development and the Feature test suite.
+#
+#   docker compose up -d --wait mongo
+#   php artisan migrate:fresh --seed
+#   php artisan test
+#
+# Matches .env.example (MONGODB_URI=mongodb://127.0.0.1:27017, no auth) and
+# phpunit.xml, which drops and recreates the throwaway `eportfolio_testing`
+# database on this same server. The dev database (`eportfolio`) is untouched
+# by a test run.
+#
+# Already running MongoDB on 27017? Stop this service or change the published
+# port and MONGODB_URI together.
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: eportfolio-mongo
+    restart: unless-stopped
+    ports:
+      # Loopback only: this instance has no auth, so keep it off the network.
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      # Lets `docker compose up -d --wait` block until the server accepts
+      # connections, instead of leaving the first migrate to race the boot.
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  mongo-data:
