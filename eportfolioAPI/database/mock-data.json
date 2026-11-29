@@ -261,5 +261,76 @@
         {"id": "mock-ts-33", "category": "fundamental", "logo": "./devicons/css3-original.svg", "label": "CSS3"},
         {"id": "mock-ts-34", "category": "fundamental", "logo": "./devicons/javascript-original.svg", "label": "JavaScript"},
         {"id": "mock-ts-35", "category": "fundamental", "logo": "./devicons/typescript-original.svg", "label": "TypeScript"}
+    ],
+    "work_histories": [
+        {
+            "id": "mock-wh-1",
+            "date": "Jul 2026 – Present",
+            "title": "Software Developer Intern",
+            "org": "Thorne Consulting",
+            "location": "Remote · Houston, Texas",
+            "bullets": [
+                "Developing and maintaining responsive web application features using modern JavaScript technologies, adhering to clean code principles and software engineering best practices.",
+                "Collaborating cross-functionally with engineers, product managers, QA, and designers in an Agile environment to deliver scalable, production-ready SaaS solutions.",
+                "Implementing, testing, and debugging software features to enhance application performance, reliability, and user experience.",
+                "Driving continuous integration and collaborative development through active participation in sprint planning, daily stand-ups, code reviews, and technical discussions.",
+                "Building full-stack expertise through hands-on experience with React, Next.js, Node.js, REST APIs, Git, Docker, cloud platforms, and AI-powered application development."
+            ],
+            "icon": "code-2",
+            "orgIcon": "building",
+            "created_at": "2026-07-01T00:00:00.000000Z",
+            "updated_at": "2026-07-01T00:00:00.000000Z"
+        },
+        {
+            "id": "mock-wh-2",
+            "date": "Apr 2026 – Jul 2026",
+            "title": "Full-Stack Web Developer",
+            "org": "Independent Projects",
+            "location": "Remote · Tagbilaran City, Bohol, Philippines",
+            "bullets": [
+                "Built and deployed four full-stack applications across property management, recruitment, recipe discovery, and HR domains (two built solo, two built collaboratively) using React, Next.js, Angular, Vue.js, Node.js, Express.js, TypeScript, Firebase, Supabase, and MongoDB.",
+                "Implemented secure authentication, role-based access control, and real-time database integrations across multiple applications, practicing production-level security patterns in a personal project environment.",
+                "Built reusable component libraries and consistent API integration patterns across projects, reducing repeated setup work and maintaining code quality across a growing personal portfolio",
+                "Managed the full development lifecycle independently across all projects, from planning and design through to CI/CD deployment on Vercel and cloud platforms, shipping four demo-ready applications.",
+                "Leveraged AI-assisted development tools including GitHub Copilot, Claude, Cursor, and Bolt to accelerate delivery and reduce boilerplate overhead while maintaining code quality and understanding."
+            ],
+            "icon": "code-2",
+            "orgIcon": "building",
+            "created_at": "2026-04-01T00:00:00.000000Z",
+            "updated_at": "2026-04-01T00:00:00.000000Z"
+        },
+        {
+            "id": "mock-wh-3",
+            "date": "Aug 2024 – Apr 2026",
+            "title": "Technical Specialist I · Software Developer",
+            "org": "Alliance Software Incorporated",
+            "location": "On-site · Cebu City, Cebu, Philippines",
+            "bullets": [
+                "Built a library of 10+ reusable React components for an enterprise platform used across multiple departments, cutting per-feature UI development time by ~25% and enforcing consistent cross-browser and mobile-first standards.",
+                "Engineered a workflow automation feature that eliminated a manual multi-step approval process, cutting processing time by 30% for an enterprise client processing hundreds of transactions daily.",
+                "Contributed to the full CI/CD release cycle (branch management, version control, code review, and cloud deployment), achieving zero rollback incidents across 20+ production releases and maintaining 100% uptime for the client's live environment throughout the project lifecycle.",
+                "Drove refactoring sessions across a 5-person Agile team, enforcing clean architecture patterns and code standards that cut PR review time from 1 week to 3 days on a growing enterprise codebase.",
+                "Maintained technical documentation to support team handoffs and continuity across ongoing enterprise engagements."
+            ],
+            "icon": "briefcase",
+            "orgIcon": "building",
+            "created_at": "2024-08-01T00:00:00.000000Z",
+            "updated_at": "2024-08-01T00:00:00.000000Z"
+        },
+        {
+            "id": "mock-wh-4",
+            "date": "Jul 2023",
+            "title": "Bachelor of Science in Computer Engineering",
+            "org": "Bohol Island State University – Main Campus",
+            "location": "Tagbilaran City, Bohol, Philippines",
+            "bullets": [
+                "Designed and developed a full-stack document management system with authentication, CRUD, and role-based access control as a capstone project.",
+                "Graduated with coursework spanning algorithms, database systems, computer networks, and software engineering principles, applied directly in production projects post-graduation."
+            ],
+            "icon": "graduation-cap",
+            "orgIcon": "school",
+            "created_at": "2023-07-01T00:00:00.000000Z",
+            "updated_at": "2023-07-01T00:00:00.000000Z"
+        }
     ]
 }

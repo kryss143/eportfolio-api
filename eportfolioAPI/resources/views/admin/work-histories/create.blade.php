@@ -1,0 +1,91 @@
+@extends('admin.layouts.app')
+
+@section('title', 'Add Work History Entry')
+
+@section('content')
+<div class="max-w-2xl">
+    <div class="mb-6">
+        <h1 class="text-2xl font-semibold">Add Work History Entry</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Create a new work history record.</p>
+    </div>
+
+    @if ($errors->any())
+        <div class="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm">
+            <ul class="list-disc list-inside">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+        </div>
+    @endif
+
+    <form method="POST" action="{{ route('admin.work-histories.store') }}" class="space-y-5">
+        @csrf
+        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-5 space-y-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="title" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title <span class="text-red-500">*</span></label>
+                    <input type="text" id="title" name="title" value="{{ old('title') }}" required
+                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="org" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Organization <span class="text-red-500">*</span></label>
+                    <input type="text" id="org" name="org" value="{{ old('org') }}" required
+                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="date" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Date <span class="text-red-500">*</span></label>
+                    <input type="text" id="date" name="date" value="{{ old('date') }}" required placeholder="e.g. Jan 2024 - Present"
+                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="location" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Location <span class="text-red-500">*</span></label>
+                    <input type="text" id="location" name="location" value="{{ old('location') }}" required
+                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="icon" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Icon <span class="text-red-500">*</span></label>
+                    <input type="text" id="icon" name="icon" value="{{ old('icon') }}" required placeholder="e.g. briefcase"
+                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">WorkHistoryIconName value from eportfolio app.</p>
+                </div>
+                <div>
+                    <label for="orgIcon" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Org Icon <span class="text-red-500">*</span></label>
+                    <input type="text" id="orgIcon" name="orgIcon" value="{{ old('orgIcon') }}" required placeholder="e.g. building"
+                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">OrgIconType value from eportfolio app.</p>
+                </div>
+            </div>
+
+            <div x-data="{ bullets: {{ Js::from(old('bullets', [''])) }} }">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bullets <span class="text-red-500">*</span></label>
+                <div class="space-y-2">
+                    <template x-for="(bullet, index) in bullets" :key="index">
+                        <div class="flex items-start gap-2">
+                            <textarea :name="'bullets[' + index + ']'" x-model="bullets[index]" rows="2" required
+                                class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
+                                placeholder="Describe an accomplishment or responsibility"></textarea>
+                            <button type="button" @click="bullets.splice(index, 1)" x-show="bullets.length > 1"
+                                class="mt-1 shrink-0 rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10" aria-label="Remove bullet">
+                                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                            </button>
+                        </div>
+                    </template>
+                </div>
+                <button type="button" @click="bullets.push('')"
+                    class="mt-2 inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                    Add bullet
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3">
+            <a href="{{ route('admin.work-histories.index') }}" class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">Cancel</a>
+            <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg">Create entry</button>
+        </div>
+    </form>
+</div>
+@endsection

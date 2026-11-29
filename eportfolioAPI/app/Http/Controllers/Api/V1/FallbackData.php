@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api\V1;
 use App\Services\MockDataService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use MongoDB\Driver\Exception\AuthenticationException;
 use MongoDB\Driver\Exception\ConnectionException;
@@ -40,7 +42,7 @@ trait FallbackData
             // Bug #12: empty Collections (all()/get() endpoints) must fall back
             // too, not just empty paginators.
             $isEmptyPaginator = $result instanceof LengthAwarePaginator && $result->total() === 0;
-            $isEmptyCollection = $result instanceof \Illuminate\Support\Collection && $result->isEmpty();
+            $isEmptyCollection = $result instanceof Collection && $result->isEmpty();
 
             if ($isEmptyPaginator || $isEmptyCollection) {
                 // Guard (audit r2 F1, 2026-09-28): fall back to mock only when
@@ -145,7 +147,7 @@ trait FallbackData
         if ($request->filled('search')) {
             $search = mb_strtolower($request->input('search'));
             $items = array_values(array_filter($items, function ($item) use ($search) {
-                foreach (['title', 'excerpt', 'description', 'label'] as $field) {
+                foreach (['title', 'excerpt', 'description', 'label', 'org', 'location'] as $field) {
                     if (isset($item[$field]) && str_contains(mb_strtolower($item[$field]), $search)) {
                         return true;
                     }
@@ -258,7 +260,7 @@ trait FallbackData
         foreach (['date', 'created_at', 'updated_at'] as $dateField) {
             if (isset($data[$dateField]) && is_string($data[$dateField])) {
                 try {
-                    $data[$dateField] = \Illuminate\Support\Carbon::parse($data[$dateField]);
+                    $data[$dateField] = Carbon::parse($data[$dateField]);
                 } catch (\Throwable) {
                     // leave as-is if unparseable
                 }

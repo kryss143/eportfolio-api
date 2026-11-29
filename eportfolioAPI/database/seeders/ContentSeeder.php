@@ -9,6 +9,7 @@ use App\Models\Metric;
 use App\Models\Project;
 use App\Models\Skill;
 use App\Models\TechSkill;
+use App\Models\WorkHistory;
 use App\Services\MockDataService;
 use App\Support\MongoProbe;
 use Illuminate\Database\Seeder;
@@ -50,6 +51,7 @@ class ContentSeeder extends Seeder
         $this->seedBlogs();
         $this->seedSkills();
         $this->seedTechSkills();
+        $this->seedWorkHistories();
     }
 
     protected function seedExperience(): void
@@ -166,6 +168,23 @@ class ContentSeeder extends Seeder
                 'category' => TechCategory::from($row['category']),
                 'logo' => $row['logo'],
                 'label' => $row['label'],
+            ]);
+        }
+    }
+
+    protected function seedWorkHistories(): void
+    {
+        WorkHistory::truncate();
+
+        foreach (MockDataService::get('work_histories') as $row) {
+            WorkHistory::create([
+                'date' => $row['date'],
+                'title' => $row['title'],
+                'org' => $row['org'],
+                'location' => $row['location'],
+                'bullets' => $row['bullets'],
+                'icon' => $row['icon'],
+                'orgIcon' => $row['orgIcon'],
             ]);
         }
     }

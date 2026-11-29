@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\MetricController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\SkillController;
 use App\Http\Controllers\Admin\TechSkillController;
+use App\Http\Controllers\Admin\WorkHistoryController;
 use App\Http\Controllers\LandingController;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +50,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::resource('tech-skills', TechSkillController::class);
     Route::post('tech-skills/bulk-delete', [TechSkillController::class, 'bulkDelete'])->name('tech-skills.bulk-delete');
+
+    Route::resource('work-histories', WorkHistoryController::class)->except(['show']);
+    Route::post('work-histories/bulk-delete', [WorkHistoryController::class, 'bulkDelete'])->name('work-histories.bulk-delete');
 
     // Activity log
     Route::get('activity', [ActivityController::class, 'index'])->name('activity.index');

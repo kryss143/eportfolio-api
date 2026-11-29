@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\MetricController;
 use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\SkillController;
 use App\Http\Controllers\Api\V1\TechSkillController;
+use App\Http\Controllers\Api\V1\WorkHistoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -23,4 +24,7 @@ Route::prefix('v1')->group(function () {
 
     Route::get('/tech-skills', [TechSkillController::class, 'index']);
     Route::get('/tech-skills/{category}', [TechSkillController::class, 'byCategory']);
+
+    Route::get('/work-histories', [WorkHistoryController::class, 'index']);
+    Route::get('/work-histories/{id}', [WorkHistoryController::class, 'show']);
 });
