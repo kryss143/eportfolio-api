@@ -25,6 +25,11 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
-
-# Prevent .env files in any subdirectory
 .env
+
+# ignore AI/agent tooling folders
+.agents
+.claude
+agent
+skills-lock.json
+
