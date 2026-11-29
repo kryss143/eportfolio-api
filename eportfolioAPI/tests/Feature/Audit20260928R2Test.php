@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Api\V1\FallbackData;
 use App\Support\MongoProbe;
 use Illuminate\Pagination\LengthAwarePaginator;
 use MongoDB\Driver\Exception\ConnectionTimeoutException;
@@ -37,7 +39,7 @@ class Audit20260928R2Test extends TestCase
         // overridden so both branches are testable without touching MongoDB.
         return new class($collectionHasDocuments)
         {
-            use \App\Http\Controllers\Api\V1\FallbackData;
+            use FallbackData;
 
             public function __construct(private readonly bool $hasDocs) {}
 
@@ -146,7 +148,7 @@ class Audit20260928R2Test extends TestCase
         // title-only filter returned nothing for it.
         request()->merge(['search' => 'breakdown']);
 
-        $view = app(\App\Http\Controllers\Admin\BlogController::class)->index(request());
+        $view = app(BlogController::class)->index(request());
         $blogs = $view->getData()['blogs'];
 
         $slugs = collect($blogs->items())->pluck('slug');

@@ -28,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
         // then mishandled, landing on the home page. Canonicalize to the bare
         // request root so every url()/route() link is index.php-free.
         if (str_contains(request()->getRequestUri(), '/index.php')) {
-            URL::forceRootUrl(rtrim(str_replace('/index.php', '', request()->getSchemeAndHttpHost() . request()->getBasePath()), '/'));
+            URL::forceRootUrl(rtrim(str_replace('/index.php', '', request()->getSchemeAndHttpHost().request()->getBasePath()), '/'));
         }
 
         // Computed lazily, only when an admin view renders, and memoized per

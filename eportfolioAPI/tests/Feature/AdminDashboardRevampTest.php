@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Enums\TechCategory;
+use App\Models\TechSkill;
 use App\Models\User;
 use Tests\Concerns\CleansMongoCollections;
 use Tests\TestCase;
@@ -74,8 +76,8 @@ class AdminDashboardRevampTest extends TestCase
     {
         // The sr-only caption lives in the chart branch, which renders only
         // when at least one tech skill exists; seed one so it does.
-        \App\Models\TechSkill::create([
-            'category' => \App\Enums\TechCategory::Backend,
+        TechSkill::create([
+            'category' => TechCategory::Backend,
             'logo' => './devicons/php-original.svg',
             'label' => 'PHP',
         ]);

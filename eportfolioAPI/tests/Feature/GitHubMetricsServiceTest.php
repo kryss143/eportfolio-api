@@ -22,7 +22,7 @@ class GitHubMetricsServiceTest extends TestCase
         config()->set('services.github.username', 'testuser');
         config()->set('services.github.token', 'test-token');
 
-        $this->service = new GitHubMetricsService();
+        $this->service = new GitHubMetricsService;
     }
 
     public function test_is_configured_returns_true_when_username_is_set(): void
@@ -34,7 +34,11 @@ class GitHubMetricsServiceTest extends TestCase
     {
         config()->set('services.github.username', null);
 
-        $this->assertFalse($this->service->isConfigured());
+        // Credentials are captured in the constructor, so the mutated config
+        // only takes effect on a new instance.
+        $service = new GitHubMetricsService;
+
+        $this->assertFalse($service->isConfigured());
     }
 
     public function test_fetch_metrics_returns_repo_count_and_total_commits(): void
@@ -138,7 +142,8 @@ class GitHubMetricsServiceTest extends TestCase
     public function test_fetch_metrics_sends_auth_token_when_configured(): void
     {
         Http::fake(function ($request) {
-            $this->assertStringContainsString('token test-token', $request->header('Authorization')[0] ?? '');
+            // withToken() emits the Bearer scheme, which GitHub accepts.
+            $this->assertSame('Bearer test-token', $request->header('Authorization')[0] ?? '');
 
             return Http::response([], 200);
         });

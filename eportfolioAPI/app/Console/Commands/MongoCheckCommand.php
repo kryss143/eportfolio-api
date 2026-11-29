@@ -3,11 +3,12 @@
 namespace App\Console\Commands;
 
 use App\Support\MongoProbe;
+use App\Support\MongoSchema;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use MongoDB\Driver\Command as MongoCommand;
-use MongoDB\Driver\ReadPreference;
 use MongoDB\Driver\Exception\RuntimeException as MongoRuntimeException;
+use MongoDB\Driver\ReadPreference;
 use Throwable;
 
 /**
@@ -130,7 +131,7 @@ class MongoCheckCommand extends Command
     private function checkIndexes(): int
     {
         $db = DB::connection('mongodb')->getDatabase();
-        $declared = \App\Support\MongoSchema::declaredIndexes();
+        $declared = MongoSchema::declaredIndexes();
 
         $this->newLine();
         $this->info('Index audit (MongoSchema is the single authority):');
@@ -147,7 +148,7 @@ class MongoCheckCommand extends Command
 
             // Repair drift + create missing (idempotent, same code path the
             // migrations use — this run converges the database to the specs).
-            \App\Support\MongoSchema::ensureIndexes($collection, $indexes);
+            MongoSchema::ensureIndexes($collection, $indexes);
 
             $actual = [];
             foreach ($db->selectCollection($collection)->listIndexes() as $index) {
@@ -155,9 +156,9 @@ class MongoCheckCommand extends Command
             }
 
             foreach ($indexes as $def) {
-                $key = \App\Support\MongoSchema::normalizeKeyForReport($def['key']);
+                $key = MongoSchema::normalizeKeyForReport($def['key']);
                 if (($actual[$def['name']] ?? null) !== null) {
-                    $actualKey = \App\Support\MongoSchema::normalizeKeyForReport($actual[$def['name']]);
+                    $actualKey = MongoSchema::normalizeKeyForReport($actual[$def['name']]);
                     if ($actualKey === $key) {
                         $this->line("  <fg=green>✔</> {$collection}.{$def['name']} {$key}");
 

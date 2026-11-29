@@ -209,6 +209,7 @@ class Audit20260928Test extends TestCase
         $response = $this->getJson('/api/v1/blogs?status=draft');
 
         $response->assertOk();
+        $response->assertHeaderMissing('X-Data-Source');
         $this->assertCount(0, $response->json('data'));
     }
 
@@ -223,6 +224,9 @@ class Audit20260928Test extends TestCase
         $response = $this->getJson('/api/v1/blogs');
 
         $response->assertOk();
+        // Degraded content must announce itself instead of looking live.
+        $response->assertHeader('X-Data-Source', 'mock');
+        $response->assertHeader('X-Data-Degraded', 'mongo-unavailable');
         $this->assertNotEmpty(
             $response->json('data'),
             'mock fallback must engage when the DSN points at a closed port'

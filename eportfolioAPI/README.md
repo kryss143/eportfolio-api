@@ -1,58 +1,149 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ePortfolio API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 13 + MongoDB backend for the ePortfolio site. It serves a read-only
+public JSON API and a Blade admin panel for editing projects, blog posts,
+experience, metrics, skills, tech skills and work history.
 
-## About Laravel
+There is no SQL database: application data, users, sessions metadata and
+activity logs all live in MongoDB. Sessions and cache deliberately use the
+file driver so the app still boots when MongoDB is unreachable.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Stack:** PHP 8.3 · Laravel 13 · MongoDB 7 (`mongodb/laravel-mongodb`) ·
+Blade + Alpine.js · Tailwind CSS 4 · Vite 8
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requirements
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3 with `ext-mongodb` (and `gd`, `zip`, `bcmath` for uploads/images)
+- Composer 2
+- Node.js 20+
+- MongoDB 7 (local, Docker, or Atlas)
+- Docker (optional, for MongoDB and for the production image)
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Quick start
 
 ```bash
-composer require laravel/boost --dev
+# 1. Install PHP + JS dependencies
+composer install
+npm install
 
-php artisan boost:install
+# 2. Configure
+cp .env.example .env
+php artisan key:generate
+# Edit .env: MONGODB_URI, MONGODB_DATABASE, ADMIN_NAME/EMAIL/PASSWORD
+
+# 3. Start MongoDB (skip if you already have one on 127.0.0.1:27017)
+docker compose up -d --wait mongo
+
+# 4. Create the schema-free collections, seed content and the admin user
+php artisan migrate:fresh --seed
+php artisan storage:link
+
+# 5. Build assets and run
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Then open:
 
-## Contributing
+- `http://localhost:8000/` — portfolio landing page
+- `http://localhost:8000/admin/login` — admin panel (credentials from `.env`)
+- `http://localhost:8000/api/v1/projects` — public API
+- `http://localhost:8000/up` — health check
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+`AdminUserSeeder` refuses to create an account without `ADMIN_PASSWORD`, so a
+deployment cannot accidentally ship `admin@example.com` / `password`.
 
-## Code of Conduct
+## Tests
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The Feature suite talks to a real MongoDB and drops collections, so it runs
+only against a database named `eportfolio_testing` (pinned in `phpunit.xml`,
+enforced by `tests/TestCase.php`).
 
-## Security Vulnerabilities
+```bash
+docker compose up -d --wait mongo
+php artisan test                 # full suite
+php artisan test --testsuite=Unit  # no database required
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Formatting is enforced by Pint:
 
-## License
+```bash
+vendor/bin/pint --test   # check
+vendor/bin/pint          # fix
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## API
+
+Every endpoint is read-only and unauthenticated, under `/api/v1`:
+
+```
+GET /api/v1/blogs                  GET /api/v1/projects
+GET /api/v1/blogs/{slug}           GET /api/v1/projects/{id}
+GET /api/v1/experiences            GET /api/v1/skills
+GET /api/v1/metrics                GET /api/v1/tech-skills
+GET /api/v1/work-histories         GET /api/v1/tech-skills/{category}
+GET /api/v1/work-histories/{id}
+```
+
+- Human-readable reference: [`docs/api.md`](docs/api.md)
+- OpenAPI 3 schema: [`docs/openapi.yaml`](docs/openapi.yaml)
+
+When MongoDB is unavailable (or a collection has never been seeded), the API
+serves the fallback content in `database/mock-data.json` and marks the
+response with `X-Data-Source: mock` and `X-Data-Degraded: mongo-unavailable`,
+plus a `no-store` cache directive. It does not pretend the data is live.
+
+## Admin panel
+
+`/admin` is protected by a session guard and an `is_admin` check; content
+changes are written to the activity log by `ActivityObserver`. See
+[`docs/admin-setup.md`](docs/admin-setup.md) for the dashboard tour and
+troubleshooting.
+
+## Deployment
+
+`docker/Dockerfile` builds a production image with **php-fpm + nginx** (the
+PHP built-in server is not used), and `docker/start.sh` supervises both
+processes. `render.yaml` at the repo root deploys it; do not set a
+`startCommand` there — the image's CMD must run. The service answers `/up`.
+
+Required production environment: `APP_KEY`, `APP_ENV=production`,
+`APP_DEBUG=false`, `APP_URL`, `MONGODB_URI`, `MONGODB_DATABASE`, and
+`ADMIN_*` if you seed the admin account.
+
+On every boot the container runs `docker/init-db.sh` → `php artisan db:init`
+before php-fpm starts:
+
+- **Empty database** — applies migrations, seeds the content from
+  `database/mock-data.json`, and creates the admin account from
+  `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
+- **Any collection already has data** — skips migrations and seeding entirely,
+  so redeploys never overwrite content edited in the admin panel. To apply a
+  migration to a populated database, run `php artisan migrate --force`
+  explicitly (e.g. `docker exec <container> php artisan migrate --force`).
+- **MongoDB unreachable** — skips the bootstrap, starts anyway and serves the
+  fallback content; the next boot retries.
+
+The same command can be run by hand in a running container:
+`docker exec <container> /init-db.sh`.
+
+## Project layout
+
+```
+app/
+  Enums/                  ProjectStatus, TechCategory
+  Http/Controllers/Api/V1 Public read-only API
+  Http/Controllers/Admin Blade CRUD + dashboard
+  Http/Middleware/        IsAdmin, TrustProxies, FlagDegradedResponse
+  Models/                 Mongo-backed Eloquent models
+  Services/               MockDataService, GitHubMetricsService
+  Support/                MongoProbe, MongoSchema, DegradedMode
+database/
+  mock-data.json          Single source of fallback/seed content
+  seeders/                Admin, content, activity
+docker/                   Dockerfile, nginx, php-fpm, supervisor
+docs/                     API, OpenAPI, admin setup
+resources/views/          Landing page + admin Blade views
+routes/                   api.php (public API), web.php (landing + admin)
+tests/                    PHPUnit Unit + Mongo-backed Feature suites
+```

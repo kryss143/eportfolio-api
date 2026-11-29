@@ -2,13 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\Admin\ProjectController;
 use App\Models\ActivityLog;
 use App\Models\Blog;
-use App\Models\Project;
 use App\Models\Skill;
 use App\Models\User;
 use App\Support\MongoSchema;
-use App\Support\MongoProbe;
 use Illuminate\Support\Facades\DB;
 use Tests\Concerns\CleansMongoCollections;
 use Tests\TestCase;
@@ -206,7 +205,7 @@ class AuditPostMongoTest extends TestCase
         $this->pinMongoDown();
 
         request()->merge(['search' => 'GRABCAT']);
-        $view = app(\App\Http\Controllers\Admin\ProjectController::class)->index(request());
+        $view = app(ProjectController::class)->index(request());
         $projects = $view->getData()['projects'];
 
         $this->assertGreaterThan(

@@ -67,13 +67,20 @@
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
                         @foreach ($projects as $project)
+                            @php
+                                // The model casts status to a ProjectStatus enum, but the
+                                // degraded/mock path yields a plain string. Normalize both.
+                                $status = $project->status instanceof \App\Enums\ProjectStatus
+                                    ? $project->status->value
+                                    : $project->status;
+                            @endphp
                             <tr class="hover:bg-gray-50 dark:hover:bg-white/5">
                                 <td class="px-4 py-2.5">
                                     <div class="font-medium">{{ $project->title }}</div>
                                     <div class="max-w-xs truncate text-xs text-gray-500 dark:text-gray-400" title="{{ $project->description }}">{{ Str::limit($project->description, 60) }}</div>
                                 </td>
                                 <td class="px-4 py-2.5">
-                                    <x-pill :tone="$project->status === 'built' ? 'success' : 'warning'">{{ $project->status === 'built' ? 'Built' : 'In progress' }}</x-pill>
+                                    <x-pill :tone="$status === 'built' ? 'success' : 'warning'">{{ $status === 'built' ? 'Built' : 'In progress' }}</x-pill>
                                 </td>
                                 <td class="px-4 py-2.5">
                                     @if ($project->featured)

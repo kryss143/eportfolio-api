@@ -2,7 +2,8 @@
 
 Base URL: `/api/v1`
 
-All endpoints are **read-only** and require no authentication.
+All endpoints are **read-only** and require no authentication. Interactive
+schema: [`openapi.yaml`](openapi.yaml).
 
 ## Blog Posts
 
@@ -217,20 +218,100 @@ GET /api/v1/tech-skills/{category}
 
 ---
 
+## Work History
+
+### List Work History
+```
+GET /api/v1/work-histories
+```
+
+**Parameters:**
+| Param | Type | Description |
+|-------|------|-------------|
+| per_page | int | Results per page (default: 15, max: 100) |
+
+**Response:**
+```json
+{
+  "data": [
+    {
+      "id": "...",
+      "date": "2024-01-15",
+      "title": "Full-Stack Developer",
+      "org": "Acme Corp",
+      "location": "Remote",
+      "bullets": ["Shipped the customer portal", "Cut p95 latency by 40%"],
+      "icon": "briefcase",
+      "orgIcon": "./logos/acme.svg"
+    }
+  ],
+  "links": { "..." : "..." },
+  "meta": { "..." : "..." }
+}
+```
+
+### Get Work History Entry by ID
+```
+GET /api/v1/work-histories/{id}
+```
+
+Returns `404` when the id does not exist.
+
+---
+
 ## Error Responses
 
-All errors return JSON:
+All errors return JSON.
+
+Not found (`404`):
 
 ```json
 {
-  "message": "Resource not found"
+  "message": "Project not found"
+}
+```
+
+Validation failure (`422`) — `message` is a summary and `errors` maps each
+invalid field to its messages:
+
+```json
+{
+  "message": "The selected category is invalid.",
+  "errors": {
+    "category": ["The selected category is invalid."]
+  }
+}
+```
+
+Unknown API route (`404`):
+
+```json
+{
+  "message": "The route api/v1/nope could not be found."
 }
 ```
 
 **Status codes:**
 - `200` — Success
-- `404` — Resource not found
+- `404` — Resource or route not found
+- `422` — Query/body validation failed
 - `500` — Server error
+
+## Degraded (mock data) responses
+
+If MongoDB is unreachable, or a collection is empty, the API answers with the
+seed content from `database/mock-data.json` so the portfolio site stays up.
+Those responses are still `200` but are explicitly marked:
+
+```
+X-Data-Source: mock
+X-Data-Degraded: mongo-unavailable
+Cache-Control: no-store, private
+```
+
+A response without `X-Data-Source` is live database content. A server-side
+warning is logged for every degraded response. Demo/mock mode is described in
+[admin-setup.md](admin-setup.md).
 
 ## Rate Limiting
 

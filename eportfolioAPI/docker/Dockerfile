@@ -1,7 +1,10 @@
 # syntax=docker/dockerfile:1
 
-# --- Base image: PHP 8.3 Alpine (runtime + build deps) ---
-FROM php:8.3-cli-alpine AS base
+# --- Base image: PHP 8.3 FPM Alpine (runtime + build deps) ---
+# FPM, not CLI: the container must serve concurrent requests from a worker
+# pool. The CLI image only ships `php artisan serve`, which reset connections
+# under load in production.
+FROM php:8.3-fpm-alpine AS base
 
 # Install system deps required by Laravel, Composer, and the MongoDB/Redis
 # PHP extensions (the ones your composer.json/lockfile expects).
@@ -80,6 +83,7 @@ ENV APP_ENV=production \
     APP_DEBUG=false \
     APP_URL=https://eportfolio-api-4j67.onrender.com \
     APP_KEY=base64:dummy \
+    PORT=8080 \
     FILESYSTEM_DISK=local \
     QUEUE_CONNECTION=sync \
     CACHE_STORE=file \
@@ -106,8 +110,10 @@ RUN mkdir -p /app/storage /app/bootstrap/cache \
     chown -R www-data:www-data /app/storage /app/bootstrap/cache \
     /var/www/storage /var/www/bootstrap/cache
 
-# 1. Copy Nginx site config
+# 1. Copy Nginx site config and the php-fpm pool (zz- loads last, so it
+#    overrides the stock pool: loopback listen + clear_env = no).
 COPY docker/nginx.conf /etc/nginx/nginx.conf
+COPY docker/php-fpm.conf /usr/local/etc/php-fpm.d/zz-app.conf
 
 # 2. Remove the stock Nginx site that tries to serve /usr/share/nginx/html
 RUN rm -f /etc/nginx/conf.d/default.conf
@@ -115,9 +121,10 @@ RUN rm -f /etc/nginx/conf.d/default.conf
 # 3. Make the Laravel public dir the Nginx web root
 RUN rm -rf /var/www/html && ln -sf /app/public /var/www/html
 
-# 4. Start Nginx (serves static assets + proxies PHP) and PHP built-in server
-#    Nginx listens on 8080 (Render's port).
-#    PHP built-in server runs on 127.0.0.1:9000 and handles /index.php.
+# 4. Start php-fpm (127.0.0.1:9000) and nginx (public port, defaults to 8080
+#    and is rewritten to $PORT by start.sh). start.sh runs /init-db.sh first,
+#    which migrates and seeds MongoDB only when it holds no data.
 COPY docker/start.sh /start.sh
-RUN chmod +x /start.sh
+COPY docker/init-db.sh /init-db.sh
+RUN chmod +x /start.sh /init-db.sh
 CMD ["/start.sh"]

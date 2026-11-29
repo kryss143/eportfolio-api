@@ -5,6 +5,7 @@ namespace App\Support;
 use Illuminate\Support\Facades\DB;
 use MongoDB\Driver\Command;
 use MongoDB\Driver\Exception\ConnectionException;
+use MongoDB\Driver\Exception\RuntimeException;
 use MongoDB\Driver\ReadPreference;
 
 /**
@@ -30,10 +31,12 @@ final class MongoProbe
 
     /** Memoized read-availability result and the time it was recorded. */
     private static ?bool $available = null;
+
     private static ?int $availableAt = null;
 
     /** Memoized write-availability result and the time it was recorded. */
     private static ?bool $writable = null;
+
     private static ?int $writableAt = null;
 
     private static function memoIsFresh(?int $recordedAt): bool
@@ -51,7 +54,7 @@ final class MongoProbe
         if (! extension_loaded('mongodb')) {
             self::$availableAt = microtime(true);
 
-        return self::$available = false;
+            return self::$available = false;
         }
 
         // Atlas SRV endpoints occasionally fail the TLS handshake in bursts
@@ -118,7 +121,7 @@ final class MongoProbe
         if (! extension_loaded('mongodb')) {
             self::$writableAt = microtime(true);
 
-        return self::$writable = false;
+            return self::$writable = false;
         }
 
         $start = microtime(true);
@@ -135,7 +138,7 @@ final class MongoProbe
                 self::$writableAt = microtime(true);
 
                 return self::$writable = true;
-            } catch (ConnectionException|\MongoDB\Driver\Exception\RuntimeException) {
+            } catch (ConnectionException|RuntimeException) {
                 if ((microtime(true) - $start) * 1000 >= $maxWaitMs) {
                     break;
                 }

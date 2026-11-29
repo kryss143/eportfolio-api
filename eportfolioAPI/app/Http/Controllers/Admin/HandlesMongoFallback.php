@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Support\MongoProbe;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 trait HandlesMongoFallback
@@ -40,7 +41,7 @@ trait HandlesMongoFallback
      * every mutation would 500 (observed during the 2026-09-25 primary
      * partition — pings OK, writes failing).
      */
-    protected function denyWhenMongoDown(string $route = 'admin.dashboard'): ?\Illuminate\Http\RedirectResponse
+    protected function denyWhenMongoDown(string $route = 'admin.dashboard'): ?RedirectResponse
     {
         if (! MongoProbe::writeAvailable()) {
             return redirect()->route($route)

@@ -111,7 +111,7 @@ final class MongoSchema
      * Create the collection (if missing) and ensure its indexes. Migrations
      * call this instead of Schema::create so index specs live in one place.
      *
-     * @param array<int, array{name: string, key: string|array, ...}> $indexes
+     * @param  array<int, array{name: string, key: string|array, ...}>  $indexes
      */
     public static function createCollection(string $collection, array $indexes = []): void
     {

@@ -5,8 +5,9 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\MetricResource;
 use App\Models\Metric;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class MetricController extends Controller
 {
@@ -30,7 +31,7 @@ class MetricController extends Controller
         // paginator envelope. Mirror the list endpoints: when the collection
         // has no documents at all, serve the mock metrics instead of an
         // empty healthy-mode response.
-        if ($metrics instanceof \Illuminate\Pagination\LengthAwarePaginator && $metrics->total() === 0 && ! $this->collectionHasDocuments('metrics')) {
+        if ($metrics instanceof LengthAwarePaginator && $metrics->total() === 0 && ! $this->collectionHasDocuments('metrics')) {
             $mockMetrics = $this->applyMockFilters('metrics');
 
             if (! empty($mockMetrics)) {

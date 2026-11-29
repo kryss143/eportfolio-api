@@ -32,6 +32,8 @@ ADMIN_EMAIL="you@example.com"
 ADMIN_PASSWORD="your-secure-password"
 
 # 4. Seed the database
+#    (the production container does this automatically on first boot via
+#    `php artisan db:init`, which skips both steps once any data exists)
 php artisan migrate:fresh --seed
 
 # 5. Create storage link (for image uploads)
@@ -85,11 +87,6 @@ Tests run against `MONGODB_DATABASE=eportfolio_testing` (pinned in `phpunit.xml`
 - **Skills**: Edit skill categories (proficient, familiar, auth, etc.)
 - **Tech Skills**: Full CRUD, category filtering
 
-### User Management
-- List/search users
-- Toggle admin access
-- Deactivate users (with safeguards for last admin)
-
 ### Activity Log
 - Audit trail of all content changes
 - Filter by event type and model
@@ -104,8 +101,8 @@ app/
 │   └── TechCategory.php
 ├── Http/
 │   ├── Controllers/
-│   │   ├── Api/V1/          # Public API (6 controllers)
-│   │   └── Admin/           # Admin panel (9 controllers)
+│   │   ├── Api/V1/          # Public API controllers
+│   │   └── Admin/           # Admin panel controllers
 │   └── Middleware/
 │       └── IsAdmin.php
 ├── Models/
@@ -142,7 +139,6 @@ resources/
     ├── metrics/              # index, edit
     ├── skills/               # index, edit
     ├── tech-skills/          # index, create, edit
-    ├── users/                # index
     └── activity/             # index
 
 routes/
@@ -162,4 +158,7 @@ Ensure MongoDB is running and the `MONGODB_URI` in `.env` is correct.
 Run `php artisan storage:link` to create the public storage symlink.
 
 ### Session not persisting
-The session driver is set to `database`. Ensure the `sessions` table exists (created by the users migration). If using MongoDB for sessions, update `config/session.php`.
+The session driver is `file` (see `.env.example`). Do not switch it to
+`mongodb`: the session middleware runs before any controller, so an
+unreachable MongoDB would make every page — including `/admin/login` — fail
+instead of entering mock mode. Ensure `storage/` is writable by the web user.

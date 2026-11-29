@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Services\MockDataService;
+use App\Support\DegradedMode;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
@@ -58,6 +59,8 @@ trait FallbackData
                 $mockItems = $this->applyMockFilters($mockCollection);
 
                 if (! empty($mockItems)) {
+                    DegradedMode::mark();
+
                     return $result instanceof LengthAwarePaginator
                         ? $this->mockPaginate($mockItems, $mockCollection)
                         : collect(array_map(
@@ -72,6 +75,8 @@ trait FallbackData
             if (! $this->isConnectionError($e)) {
                 throw $e;
             }
+
+            DegradedMode::mark();
 
             $items = $this->applyMockFilters($mockCollection);
 
@@ -108,7 +113,12 @@ trait FallbackData
                 return null;
             }
 
-            return $this->findMockItem($mockCollection, $key, $value);
+            $mock = $this->findMockItem($mockCollection, $key, $value);
+            if ($mock) {
+                DegradedMode::mark();
+            }
+
+            return $mock;
         } catch (\Throwable $e) {
             if (! $this->isConnectionError($e)) {
                 throw $e;
@@ -118,6 +128,8 @@ trait FallbackData
             // serve the mock item so detail links from a mock list work.
             // Use the stable 'id' key here too, so mock detail lookups
             // (p1/b1) are consistent with the list path below.
+            DegradedMode::mark();
+
             return $this->findMockItem($mockCollection, 'id', $value);
         }
     }

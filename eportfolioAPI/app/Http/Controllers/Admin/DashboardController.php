@@ -46,7 +46,8 @@ class DashboardController extends Controller
             // Use mock data
             $mockProjects = MockDataService::get('projects');
             $mockBlogs = MockDataService::get('blogs');
-            $mockTechSkills = MockDataService::get('tech_skills');            $stats = [
+            $mockTechSkills = MockDataService::get('tech_skills');
+            $stats = [
                 'projects' => count($mockProjects),
                 'blogs' => count($mockBlogs),
                 'tech_skills' => count($mockTechSkills),

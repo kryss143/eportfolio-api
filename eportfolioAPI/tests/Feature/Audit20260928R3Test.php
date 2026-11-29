@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Project;
 use App\Models\User;
 use App\Support\MongoProbe;
 use ReflectionProperty;
@@ -58,6 +59,38 @@ class Audit20260928R3Test extends TestCase
         $timestamps = $this->probeTimestamps();
         $this->assertNull($timestamps['availableAt'], 'read probe must not run for the login page');
         $this->assertNull($timestamps['writableAt'], 'write probe must not run for the login page');
+    }
+
+    // ------------------------------------------------------------------
+    // F2b — the admin projects list and edit form must render the enum-cast
+    // status (they previously compared the ProjectStatus object to a string,
+    // so every row showed "In progress" and the edit select was unselected)
+    // ------------------------------------------------------------------
+
+    public function test_admin_projects_views_render_enum_status(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $project = Project::create([
+            'title' => 'Enum status project',
+            'description' => 'Verifies enum status rendering.',
+            'technologies' => ['PHP'],
+            'status' => 'built',
+            'outcome' => 'Rendered correctly.',
+            'metrics' => ['one assertion'],
+            'featured' => false,
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin/projects')
+            ->assertOk()
+            // success tone = Built pill; the only other emerald pill on the
+            // page would be a "Built" filter option, which has no tone class.
+            ->assertSee('bg-emerald-500/10', false);
+
+        $this->actingAs($admin)
+            ->get("/admin/projects/{$project->id}/edit")
+            ->assertOk()
+            ->assertSee('value="built" selected', false);
     }
 
     // ------------------------------------------------------------------

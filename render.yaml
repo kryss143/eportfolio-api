@@ -1,8 +1,12 @@
 # Render service configuration for the Laravel + MongoDB app.
 #
-# Push this file to the repo root and Render will auto-detect it and set up:
+# Render will auto-detect this file and set up:
 #   - a Web service (Docker build + start command)
 #   - the environment variables (sensitive ones marked as SECRETS)
+#
+# Do NOT add a startCommand here: it replaces the image's CMD, which is
+# docker/start.sh (php-fpm + nginx). Setting `php artisan serve` here is what
+# made the live service drop ~half of all requests.
 
 services:
   - type: web
@@ -10,7 +14,8 @@ services:
     runtime: docker
     env: docker
     dockerfilePath: eportfolioAPI/docker/Dockerfile
-    startCommand: php artisan serve --host=0.0.0.0 --port=$PORT
+    dockerContext: eportfolioAPI
+    healthCheckPath: /up
 
   # Optional: queue worker service (uncomment to enable).
   # - type: worker

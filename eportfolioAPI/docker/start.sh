@@ -1,36 +1,38 @@
 #!/bin/sh
-# Supervisor: runs the PHP built-in server (Laravel) and nginx together, and
-# restarts whichever process dies so a crash never leaves the container
-# permanently broken.
+# Supervisor: runs php-fpm and nginx together and restarts whichever dies.
 #
-# Key points:
-# - Health check sends a REAL HTTP request. `nc -z` opens a bare TCP
-#   connection with no payload, which the PHP built-in server logs as
-#   "Malformed HTTP request" and can abort on some versions.
-# - nginx runs in the background; the loop restarts whichever process died.
-#   The previous version blocked forever on `nginx -g 'daemon off;'`, so a
-#   dead PHP server was never noticed or restarted.
+# The container used to run `php artisan serve`, which is Laravel's
+# single-process development server. Under concurrent traffic it reset
+# connections (measured: 10 of 20 sequential requests failed) and it is not
+# meant to face the internet. php-fpm handles requests from a worker pool.
 
-PORT=9000
+PORT="${PORT:-8080}"
+
+# nginx.conf ships with the default port; adapt it to the port the platform
+# assigned (Render injects $PORT).
+sed -i "s/listen 8080;/listen ${PORT};/" /etc/nginx/nginx.conf
 
 start_php() {
-    php artisan serve --host=127.0.0.1 --port=$PORT --no-reload &
+    php-fpm -F &
     PHP_PID=$!
+}
+
+start_nginx() {
+    nginx -g 'daemon off;' &
+    NGINX_PID=$!
 }
 
 php_alive() {
     kill -0 "$PHP_PID" 2>/dev/null
 }
 
-# Real HTTP GET so the PHP server sees a valid request.
-check_php_http() {
-    printf "GET /up HTTP/1.0\r\nHost: localhost\r\n\r\n" \
-        | nc -w 2 127.0.0.1 $PORT >/dev/null 2>&1
+nginx_alive() {
+    kill -0 "$NGINX_PID" 2>/dev/null
 }
 
-start_nginx() {
-    nginx -g "daemon off;" &
-    NGINX_PID=$!
+# Real HTTP request through nginx -> php-fpm.
+check_http() {
+    curl -fsS -o /dev/null --max-time 3 "http://127.0.0.1:${PORT}/up"
 }
 
 shutdown() {
@@ -39,49 +41,75 @@ shutdown() {
 }
 trap shutdown TERM INT
 
-echo "Starting PHP built-in server on 127.0.0.1:$PORT..." >&2
+# Bootstrap MongoDB before serving traffic. /init-db.sh runs
+# `php artisan db:init`, which migrates and seeds only when the database has
+# no data and leaves a populated database untouched (ContentSeeder truncates,
+# so this guard is what keeps admin-edited content safe across redeploys).
+# It exits 0 when MongoDB is unreachable; a failure must not block startup
+# either — the API serves mock-data.json and the next boot retries.
+echo "Bootstrapping MongoDB (skipped when data exists)..." >&2
+if ! /init-db.sh; then
+    echo "MongoDB bootstrap failed — starting anyway; the API will serve fallback data until it is fixed." >&2
+fi
+
+echo "Starting php-fpm..." >&2
 start_php
 
-# Wait for PHP to answer a real HTTP request before starting nginx.
+# Wait for the FastCGI socket before starting nginx.
 i=0
 while [ $i -lt 50 ]; do
-    if check_php_http; then
+    if nc -z 127.0.0.1 9000; then
         break
     fi
     if ! php_alive; then
-        echo "PHP died during startup, retrying..." >&2
-        start_php
-        i=0
-        continue
+        echo "php-fpm died during startup." >&2
+        exit 1
     fi
     sleep 0.2
     i=$((i + 1))
 done
 
-if ! check_php_http; then
-    echo "PHP never became reachable; restarting container loop." >&2
-    kill "$PHP_PID" 2>/dev/null
+if ! nc -z 127.0.0.1 9000; then
+    echo "php-fpm never became reachable; restarting container." >&2
     exit 1
 fi
 
-echo "PHP is up. Starting nginx on :8080..." >&2
+echo "Starting nginx on :${PORT}..." >&2
 start_nginx
 
-# Supervise both processes forever; restart whichever dies.
+# Wait for the full stack (nginx + fpm) to answer a real request.
+i=0
+while [ $i -lt 50 ]; do
+    if check_http; then
+        break
+    fi
+    if ! nginx_alive || ! php_alive; then
+        echo "A process died during startup; restarting container." >&2
+        exit 1
+    fi
+    sleep 0.2
+    i=$((i + 1))
+done
+
+if ! check_http; then
+    echo "Stack never answered /up; restarting container." >&2
+    exit 1
+fi
+
+# Supervise both processes forever.
 while true; do
     if ! php_alive; then
-        echo "PHP server died — restarting it..." >&2
+        echo "php-fpm died — restarting it..." >&2
         start_php
-        # Give it a moment to bind; nginx will 502 briefly otherwise.
         j=0
         while [ $j -lt 50 ]; do
-            if check_php_http; then break; fi
+            if nc -z 127.0.0.1 9000; then break; fi
             sleep 0.2
             j=$((j + 1))
         done
     fi
 
-    if ! kill -0 "$NGINX_PID" 2>/dev/null; then
+    if ! nginx_alive; then
         echo "nginx died — restarting it..." >&2
         start_nginx
     fi
