@@ -9,10 +9,11 @@ use Tests\Concerns\CleansMongoCollections;
 use Tests\TestCase;
 
 /**
- * The deploy-time `db:init` bootstrap (docker/init-db.sh) must never touch a
- * database that already holds content — ContentSeeder truncates every
+ * The deploy-time `db:init` bootstrap (docker/init-db.sh) must never truncate a
+ * collection that already holds content — ContentSeeder truncates every
  * collection it seeds, so a guard bug here would wipe admin-edited content on
- * a redeploy.
+ * a redeploy. It must still apply migrations and fill newly added collections
+ * on a populated database.
  */
 class InitDatabaseCommandTest extends TestCase
 {
@@ -25,7 +26,7 @@ class InitDatabaseCommandTest extends TestCase
         $this->cleanMongoCollections();
     }
 
-    public function test_it_skips_migrations_and_seeding_when_any_collection_has_data(): void
+    public function test_it_migrates_and_backfills_empty_collections_without_touching_existing_data(): void
     {
         DB::connection('mongodb')->getCollection('projects')->insertOne(['title' => 'Edited in the admin panel']);
 
@@ -33,12 +34,17 @@ class InitDatabaseCommandTest extends TestCase
             ->expectsOutputToContain('already contains data')
             ->assertSuccessful();
 
-        // The seeders must not have run: the document survives untouched.
+        // The populated collection must not be reseeded: the document survives.
         $this->assertSame(1, DB::connection('mongodb')->getCollection('projects')->countDocuments());
         $this->assertSame(
             'Edited in the admin panel',
             DB::connection('mongodb')->getCollection('projects')->findOne()['title']
         );
+
+        // A collection added after the database was first seeded (the upgrade
+        // path this command exists for) is created by the migration and then
+        // backfilled from mock-data.json.
+        $this->assertGreaterThan(0, DB::connection('mongodb')->getCollection('work_histories')->countDocuments());
     }
 
     public function test_it_skips_when_mongodb_is_unreachable(): void
@@ -73,7 +79,8 @@ class InitDatabaseCommandTest extends TestCase
 
             $projects = $db->selectCollection('projects')->countDocuments();
 
-            // Second boot on a populated database: no migrate, no seed.
+            // Second boot on a populated database: migrations are already
+            // applied and every collection has data, so nothing is reseeded.
             $this->artisan('db:init')
                 ->expectsOutputToContain('already contains data')
                 ->assertSuccessful();

@@ -32,8 +32,9 @@ ADMIN_EMAIL="you@example.com"
 ADMIN_PASSWORD="your-secure-password"
 
 # 4. Seed the database
-#    (the production container does this automatically on first boot via
-#    `php artisan db:init`, which skips both steps once any data exists)
+#    (the production container does this automatically on boot via
+#    `php artisan db:init`: full migrate + seed when empty, otherwise pending
+#    migrations plus backfill of empty content collections)
 php artisan migrate:fresh --seed
 
 # 5. Create storage link (for image uploads)

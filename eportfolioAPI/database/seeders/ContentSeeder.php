@@ -34,6 +34,22 @@ use Illuminate\Database\Seeder;
  */
 class ContentSeeder extends Seeder
 {
+    /**
+     * Content collections in seeding order, with the model used to decide
+     * whether the collection already holds documents.
+     *
+     * @var array<string, array{0: class-string, 1: string}>
+     */
+    private const COLLECTIONS = [
+        'experiences' => [Experience::class, 'seedExperience'],
+        'metrics' => [Metric::class, 'seedMetrics'],
+        'projects' => [Project::class, 'seedProjects'],
+        'blogs' => [Blog::class, 'seedBlogs'],
+        'skills' => [Skill::class, 'seedSkills'],
+        'tech_skills' => [TechSkill::class, 'seedTechSkills'],
+        'work_histories' => [WorkHistory::class, 'seedWorkHistories'],
+    ];
+
     public function run(): void
     {
         // Check THIS connection explicitly: a generic Throwable catch alone
@@ -52,6 +68,34 @@ class ContentSeeder extends Seeder
         $this->seedSkills();
         $this->seedTechSkills();
         $this->seedWorkHistories();
+    }
+
+    /**
+     * Seed only the content collections that hold no documents.
+     *
+     * Deploy bootstrap calls this on an already-populated database: a
+     * collection added after first seed (e.g. work_histories) starts empty
+     * and is filled from mock-data.json, while collections edited in the
+     * admin panel already contain documents and are left untouched.
+     *
+     * @return array<int, string> the collections that were seeded
+     */
+    public function seedMissing(): array
+    {
+        $seeded = [];
+
+        foreach (self::COLLECTIONS as $collection => [$model, $method]) {
+            if ($model::query()->count() > 0) {
+                continue;
+            }
+
+            // An empty collection makes the truncate() inside each seed
+            // method a no-op, so the guarded run is safe to reuse.
+            $this->{$method}();
+            $seeded[] = $collection;
+        }
+
+        return $seeded;
     }
 
     protected function seedExperience(): void

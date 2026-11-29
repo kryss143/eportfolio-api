@@ -32,6 +32,7 @@ trait CleansMongoCollections
                 'experiences',
                 'metrics',
                 'skills',
+                'work_histories',
                 'sessions',
                 'cache',
                 'cache_locks',

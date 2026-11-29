@@ -117,10 +117,10 @@ before php-fpm starts:
 - **Empty database** — applies migrations, seeds the content from
   `database/mock-data.json`, and creates the admin account from
   `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
-- **Any collection already has data** — skips migrations and seeding entirely,
-  so redeploys never overwrite content edited in the admin panel. To apply a
-  migration to a populated database, run `php artisan migrate --force`
-  explicitly (e.g. `docker exec <container> php artisan migrate --force`).
+- **Any collection already has data** — applies pending migrations, then
+  seeds only content collections that are still empty (e.g. a collection added
+  by a new release). Populated collections are never truncated, so redeploys
+  do not overwrite content edited in the admin panel.
 - **MongoDB unreachable** — skips the bootstrap, starts anyway and serves the
   fallback content; the next boot retries.
 
