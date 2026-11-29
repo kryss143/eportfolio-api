@@ -493,7 +493,7 @@ components:
       in: query
       schema:
         type: string
-        enum: [created_at, title, status]
+        enum: [created_at, title, status, priority]
         default: created_at
     Direction:
       name: direction
@@ -754,6 +754,14 @@ components:
             type: string
         featured:
           type: boolean
+        priority:
+          type: integer
+          nullable: true
+          description: |
+            Optional curation priority for the homepage Projects section.
+            Lower numbers render first; items without a priority are treated
+            as not curated and fall outside the homepage ordering.
+          example: 5
     Skill:
       type: object
       properties:

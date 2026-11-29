@@ -79,6 +79,7 @@
             "outcome": "Shipped with Supabase auth, role-gated access for landlord vs. tenant views, real-time record sync, and complete listing lifecycle management, deployed and live on Vercel.",
             "metrics": ["2 role scopes (landlord / tenant)", "Real-time sync via Supabase Realtime", "Full CRUD across 3 entity types", "Deployed: Vercel"],
             "featured": true,
+            "priority": 1,
             "created_at": "2026-01-15T00:00:00.000000Z",
             "updated_at": "2026-01-15T00:00:00.000000Z"
         },
@@ -94,6 +95,7 @@
             "outcome": "Angular UI with a full booking state machine covering request, accept, and dispatch flows backed by a custom REST API. Ongoing: adding driver location tracking and live status updates.",
             "metrics": ["Cat booking web application", "Angular standalone components", "Custom .NET REST API", "Driver + rider role separation"],
             "featured": false,
+            "priority": 3,
             "created_at": "2026-02-01T00:00:00.000000Z",
             "updated_at": "2026-02-01T00:00:00.000000Z"
         },
@@ -109,6 +111,7 @@
             "outcome": "Vue SPA with MealDB integration featuring category and keyword filtering, lazy-loaded detail views, and a mobile-first layout. Live on Vercel.",
             "metrics": ["MealDB REST API", "2 filter axes (category + ingredient)", "Mobile-first layout", "Live on Vercel"],
             "featured": false,
+            "priority": 4,
             "created_at": "2026-02-15T00:00:00.000000Z",
             "updated_at": "2026-02-15T00:00:00.000000Z"
         },
@@ -124,6 +127,7 @@
             "outcome": "Shipped Firebase Auth with admin/employee role gating, Firestore-backed records, and a React dashboard, deployed to Firebase Hosting.",
             "metrics": ["2 role scopes (admin / employee)", "Firestore real-time records", "Leave + status tracking", "Deployed: Firebase Hosting"],
             "featured": false,
+            "priority": 2,
             "created_at": "2026-03-01T00:00:00.000000Z",
             "updated_at": "2026-03-01T00:00:00.000000Z"
         },
@@ -139,6 +143,7 @@
             "outcome": "Full-stack with Next.js Server Actions and Supabase, covering auth, application management, status tracking, and pipeline view, deployed on Vercel.",
             "metrics": ["Next.js Server Actions (no external API layer)", "Supabase auth + DB", "Multi-stage status pipeline", "Live on Vercel"],
             "featured": false,
+            "priority": 5,
             "created_at": "2026-03-15T00:00:00.000000Z",
             "updated_at": "2026-03-15T00:00:00.000000Z"
         }

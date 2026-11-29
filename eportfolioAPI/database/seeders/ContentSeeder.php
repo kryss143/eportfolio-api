@@ -151,6 +151,7 @@ class ContentSeeder extends Seeder
                 'outcome' => $row['outcome'],
                 'metrics' => $row['metrics'],
                 'featured' => (bool) ($row['featured'] ?? false),
+                'priority' => $row['priority'] ?? null,
             ]);
         }
     }

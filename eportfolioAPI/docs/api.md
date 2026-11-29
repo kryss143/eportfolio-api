@@ -218,7 +218,7 @@ GET /api/v1/projects
 | status | string | `built` or `in-progress` |
 | featured | boolean | `true` / `false` |
 | technology | string | Match a technology name inside the `technologies` array |
-| sort | string | `created_at` (default), `title`, or `status` |
+| sort | string | `created_at` (default), `title`, `status`, or `priority` |
 | direction | string | `asc` or `desc` (default: `desc`) |
 | per_page | int | 1–100 (default: 15) |
 | page | int | Page number (default: 1) |
@@ -237,13 +237,21 @@ GET /api/v1/projects
       "image": "/projects/JobLedger.webp",
       "outcome": "Full-stack with Next.js Server Actions and Supabase, deployed on Vercel.",
       "metrics": ["Supabase auth + DB", "Multi-stage status pipeline"],
-      "featured": false
+      "featured": false,
+      "priority": 5
     }
   ],
   "links": { "first": "...", "last": "...", "prev": null, "next": "..." },
   "meta": { "current_page": 1, "from": 1, "last_page": 5, "per_page": 15, "to": 1, "total": 5 }
 }
 ```
+
+#### Priority
+
+`priority` is an optional integer used for homepage curation. Lower numbers
+appear first. Projects without a `priority` are not included in the curated
+homepage section. The public API returns this field so clients can mirror
+the portfolio's display order.
 
 ### Get Project by ID
 

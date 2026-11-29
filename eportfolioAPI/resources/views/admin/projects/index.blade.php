@@ -60,6 +60,27 @@
                             <th scope="col" class="px-4 py-2.5 font-medium">Project</th>
                             <th scope="col" class="px-4 py-2.5 font-medium">Status</th>
                             <th scope="col" class="px-4 py-2.5 font-medium">Featured</th>
+                            <th scope="col" class="px-4 py-2.5 font-medium cursor-pointer select-none hover:bg-gray-100 dark:hover:bg-gray-800"
+                                @click="document.getElementById('priority-sort').submit()">
+                                Priority
+                                @if (request('sort') === 'priority')
+                                    @if (request('direction') === 'asc')
+                                        <span class="ml-1 text-indigo-600 dark:text-indigo-400">↑</span>
+                                    @else
+                                        <span class="ml-1 text-indigo-600 dark:text-indigo-400">↓</span>
+                                    @endif
+                                @endif
+                                <form id="priority-sort" method="GET" class="hidden">
+                                    @foreach (request()->query() as $key => $value)
+                                        @if ($key !== 'sort' && $key !== 'direction')
+                                            <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+                                        @endif
+                                    @endforeach
+                                    <input type="hidden" name="sort" value="priority">
+                                    <input type="hidden" name="direction"
+                                        value="{{ request('sort') === 'priority' && request('direction') === 'asc' ? 'desc' : 'asc' }}">
+                                </form>
+                            </th>
                             <th scope="col" class="px-4 py-2.5 font-medium">Technologies</th>
                             <th scope="col" class="px-4 py-2.5 text-right font-medium">Created</th>
                             <th scope="col" class="px-4 py-2.5 font-medium"><span class="sr-only">Actions</span></th>
@@ -85,6 +106,13 @@
                                 <td class="px-4 py-2.5">
                                     @if ($project->featured)
                                         <x-pill tone="info">Featured</x-pill>
+                                    @else
+                                        <span class="text-gray-400">—</span>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-2.5">
+                                    @if ($project->priority !== null)
+                                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-indigo-100 text-xs font-medium text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">{{ $project->priority }}</span>
                                     @else
                                         <span class="text-gray-400">—</span>
                                     @endif

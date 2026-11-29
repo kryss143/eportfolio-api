@@ -3,12 +3,15 @@
 namespace Tests\Feature;
 
 use App\Enums\ProjectStatus;
+use App\Http\Resources\ProjectResource;
 use App\Models\Blog;
+use App\Models\User;
 use App\Models\Experience;
 use App\Models\Metric;
 use App\Models\Project;
 use App\Models\Skill;
 use App\Models\TechSkill;
+use Illuminate\Http\Request;
 use App\Services\MockDataService;
 use Tests\Concerns\CleansMongoCollections;
 use Tests\TestCase;
@@ -100,6 +103,10 @@ class ContentSeederConsistencyTest extends TestCase
             $this->assertSame($mock['outcome'], $project->outcome);
             $this->assertSame($mock['metrics'], $project->metrics);
             $this->assertSame((bool) ($mock['featured'] ?? false), $project->featured);
+
+            if (isset($mock['priority'])) {
+                $this->assertSame((int) $mock['priority'], (int) $project->priority);
+            }
         }
     }
 
@@ -187,6 +194,17 @@ class ContentSeederConsistencyTest extends TestCase
         }
     }
 
+    public function test_api_includes_priority_in_project_response(): void
+    {
+        $projects = Project::query()->get();
+
+        foreach ($projects as $project) {
+            $resource = ProjectResource::make($project)->toArray(new Request());
+
+            $this->assertArrayHasKey('priority', $resource, "ProjectResource must include 'priority' for \"{$project->title}\"");
+        }
+    }
+
     public function test_seeder_is_idempotent(): void
     {
         // Re-run must not duplicate anything (truncate-and-recreate semantics).
@@ -207,5 +225,52 @@ class ContentSeederConsistencyTest extends TestCase
         $this->assertSame($before['tech_skills'], TechSkill::query()->count());
         $this->assertSame($before['experiences'], Experience::query()->count());
         $this->assertSame($before['skills'], Skill::query()->count());
+    }
+
+    public function test_admin_index_includes_priority_column(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $response = $this->actingAs($admin)->get(route('admin.projects.index'));
+
+        $response->assertStatus(200);
+
+        // Verify the priority column header exists
+        $response->assertSee('Priority', 'table header should include Priority column');
+
+        // Verify priority values appear in the table for seeded projects
+        $response->assertSee('1', 'Priority 1 (PMS) should appear in table');
+        $response->assertSee('2', 'Priority 2 (Mini HCM) should appear in table');
+        $response->assertSee('3', 'Priority 3 (GrabCat) should appear in table');
+        $response->assertSee('4', 'Priority 4 (Recipe Finder) should appear in table');
+        $response->assertSee('5', 'Priority 5 (JobLedger) should appear in table');
+    }
+
+    public function test_admin_projects_can_be_sorted_by_priority(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        // Sort by priority ascending (default)
+        $response = $this->actingAs($admin)->get(route('admin.projects.index', ['sort' => 'priority', 'direction' => 'asc']));
+        $response->assertStatus(200);
+
+        $content = $response->getContent();
+
+        // PMS (priority 1) should appear before JobLedger (priority 5)
+        $pmsPos = strpos($content, 'Property Management System');
+        $jobLedgerPos = strpos($content, 'JobLedger Job Tracker App');
+
+        $this->assertLessThan($jobLedgerPos, $pmsPos, 'Priority 1 (PMS) should appear before Priority 5 (JobLedger) when sorted ascending');
+
+        // Sort by priority descending
+        $response = $this->actingAs($admin)->get(route('admin.projects.index', ['sort' => 'priority', 'direction' => 'desc']));
+        $response->assertStatus(200);
+
+        $content = $response->getContent();
+
+        $pmsPos = strpos($content, 'Property Management System');
+        $jobLedgerPos = strpos($content, 'JobLedger Job Tracker App');
+
+        $this->assertGreaterThan($jobLedgerPos, $pmsPos, 'Priority 5 (JobLedger) should appear before Priority 1 (PMS) when sorted descending');
     }
 }

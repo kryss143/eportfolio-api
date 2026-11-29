@@ -21,6 +21,7 @@ class ProjectResource extends JsonResource
             'outcome' => $this->outcome,
             'metrics' => $this->metrics,
             'featured' => $this->featured,
+            'priority' => $this->priority,
         ];
     }
 }

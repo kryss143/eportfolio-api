@@ -50,7 +50,7 @@ class ProjectController extends Controller
         // Bug #5: whitelist sort/direction to prevent crafted query strings
         // from throwing unhandled exceptions.
         $validated = $request->validate([
-            'sort' => ['sometimes', 'in:title,created_at,status'],
+            'sort' => ['sometimes', 'in:title,created_at,status,priority'],
             'direction' => ['sometimes', 'in:asc,desc'],
         ]);
         $sort = $validated['sort'] ?? 'created_at';
@@ -89,6 +89,7 @@ class ProjectController extends Controller
             'metrics' => ['required', 'array'],
             'metrics.*' => ['string'],
             'featured' => ['boolean'],
+            'priority' => ['nullable', 'integer', 'min:0'],
         ]);
 
         if ($request->hasFile('image')) {
@@ -130,6 +131,7 @@ class ProjectController extends Controller
             'metrics' => ['required', 'array'],
             'metrics.*' => ['string'],
             'featured' => ['boolean'],
+            'priority' => ['nullable', 'integer', 'min:0'],
         ]);
 
         if ($request->hasFile('image')) {

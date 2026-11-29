@@ -22,6 +22,7 @@ class Project extends Model
         'outcome',
         'metrics',
         'featured',
+        'priority',
     ];
 
     protected $casts = [
