@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Enums\TechCategory;
+use App\Models\Blog;
 use App\Models\TechSkill;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Tests\Concerns\CleansMongoCollections;
 use Tests\TestCase;
 
@@ -74,7 +76,7 @@ class AdminDashboardRevampTest extends TestCase
 
     public function test_dashboard_chart_has_accessible_alternative(): void
     {
-        // The sr-only caption lives in the chart branch, which renders only
+        // The labelled bar list lives in the chart branch, which renders only
         // when at least one tech skill exists; seed one so it does.
         TechSkill::create([
             'category' => TechCategory::Backend,
@@ -85,6 +87,46 @@ class AdminDashboardRevampTest extends TestCase
         $response = $this->actingAs($this->admin())->get('/admin');
 
         $response->assertOk();
-        $response->assertSee('Tech skills per category', false); // sr-only data table caption
+        $response->assertSee('Tech skills per category', false); // accessible label on the bar list
+        $response->assertSee(route('admin.tech-skills.index', ['category' => 'backend']), false); // each row filters the list
+    }
+
+    public function test_dashboard_draft_count_reflects_all_drafts_not_just_recent_posts(): void
+    {
+        foreach (range(1, 5) as $i) {
+            Blog::create([
+                'title' => 'Published '.$i,
+                'slug' => 'published-'.$i,
+                'content' => '<p>x</p>',
+                'date' => Carbon::now()->subDays($i),
+            ]);
+        }
+
+        Blog::create([
+            'title' => 'Old draft',
+            'slug' => 'old-draft',
+            'content' => '<p>x</p>',
+            'date' => null,
+        ]);
+        Blog::where('slug', 'old-draft')->update(['created_at' => Carbon::now()->subDays(30)]);
+
+        $response = $this->actingAs($this->admin())->get('/admin');
+
+        $response->assertOk();
+        $response->assertDontSee('All published', false);
+        $response->assertSee('1 draft(s) to publish', false);
+        $response->assertSee('1 draft blog post(s) unpublished', false);
+    }
+
+    public function test_dashboard_shows_persistent_sample_data_marker_when_mongo_unavailable(): void
+    {
+        $admin = $this->admin();
+        $this->pinMongoDown();
+
+        $response = $this->actingAs($admin)->withoutExceptionHandling()->get('/admin');
+
+        $response->assertOk();
+        $response->assertSee('Sample data', false);
+        $response->assertSee('sample data', false); // banner also present
     }
 }

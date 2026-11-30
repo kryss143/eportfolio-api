@@ -70,13 +70,13 @@ class DashboardController extends Controller
 
         $needsAttention = [];
 
-        $draftBlogs = $mongoAvailable
+        $draftBlogCount = $mongoAvailable
             ? Blog::whereNull('date')->count()
             : count(array_filter(MockDataService::get('blogs'), fn ($b) => empty($b['date'])));
 
-        if ($draftBlogs > 0) {
+        if ($draftBlogCount > 0) {
             $needsAttention[] = [
-                'message' => "{$draftBlogs} draft blog post(s) unpublished",
+                'message' => "{$draftBlogCount} draft blog post(s) unpublished",
                 'link' => route('admin.blogs.index'),
                 'type' => 'warning',
             ];
@@ -102,13 +102,18 @@ class DashboardController extends Controller
             ];
         }
 
+        $mongoWritable = \App\Support\MongoProbe::writeAvailable();
+
         return view('admin.dashboard', compact(
             'stats',
             'projectsByStatus',
             'skillsByCategory',
             'recentBlogs',
             'recentActivity',
-            'needsAttention'
+            'needsAttention',
+            'draftBlogCount',
+            'mongoAvailable',
+            'mongoWritable'
         ));
     }
 }

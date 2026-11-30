@@ -5,13 +5,19 @@
 @section('content')
 @php
     $maxCategoryCount = $skillsByCategory ? max($skillsByCategory) : 0;
-    $draftBlogs = $recentBlogs->filter(fn ($blog) => empty($blog->date))->count();
+    // The overview answers "where do my skills concentrate", so rank the categories.
+    $sortedSkills = collect($skillsByCategory)->sortDesc();
 @endphp
 <div class="space-y-4">
     {{-- Page header --}}
     <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-            <h1 class="text-xl font-semibold">Overview</h1>
+            <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-xl font-semibold">Overview</h1>
+                @if (! $mongoWritable)
+                    <span class="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-300">Sample data</span>
+                @endif
+            </div>
             <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">Portfolio content at a glance.</p>
         </div>
     </div>
@@ -26,7 +32,7 @@
         <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
             <div class="text-sm text-gray-500 dark:text-gray-400">Blog posts</div>
             <div class="mt-1 text-2xl font-semibold tabular-nums">{{ $stats['blogs'] }}</div>
-            <div class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ $draftBlogs > 0 ? $draftBlogs.' draft(s) to publish' : 'All published' }}</div>
+            <div class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ $draftBlogCount > 0 ? $draftBlogCount.' draft(s) to publish' : 'All published' }}</div>
         </div>
         <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
             <div class="text-sm text-gray-500 dark:text-gray-400">Tech skills</div>
@@ -43,31 +49,26 @@
             </div>
             @if ($maxCategoryCount > 0)
                 <div class="p-4">
-                    {{-- Bar chart in plain utilities: bars start at zero, ≤ one series. --}}
-                    <div class="flex h-44 items-end gap-3" role="img" aria-label="Bar chart of tech skill counts per category">
-                        @foreach ($skillsByCategory as $category => $count)
-                            <div class="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
-                                <span class="text-sm font-medium tabular-nums">{{ $count }}</span>
-                                <div class="w-full max-w-16 rounded-t-md bg-indigo-500/80 hover:bg-indigo-500 dark:bg-indigo-500/70 dark:hover:bg-indigo-400"
-                                    style="height: {{ max(4, (int) round($count / $maxCategoryCount * 100)) }}%"></div>
-                                <span class="w-full truncate text-center text-xs text-gray-500 capitalize dark:text-gray-400" title="{{ ucfirst($category) }}">{{ $category }}</span>
-                            </div>
+                    {{-- Ranked bar rows: nominal categories compare by length from a
+                         shared baseline, labels read in full at every width, and the
+                         counts sit in a fixed column so the figures align. Each row
+                         opens the tech skills list already filtered to its category. --}}
+                    <ul class="-my-1 -mx-2" aria-label="Tech skills per category">
+                        @foreach ($sortedSkills as $category => $count)
+                            <li>
+                                <a href="{{ route('admin.tech-skills.index', ['category' => $category]) }}"
+                                    aria-label="{{ ucfirst($category) }} skills: {{ $count }}"
+                                    class="group flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-gray-50 dark:hover:bg-white/5">
+                                    <span class="w-24 shrink-0 truncate text-xs capitalize text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-200">{{ $category }}</span>
+                                    <span class="flex h-3 min-w-0 flex-1 items-center">
+                                        <span class="h-2 rounded-r-md bg-indigo-500/80 group-hover:bg-indigo-500 dark:bg-indigo-500/70 dark:group-hover:bg-indigo-400"
+                                            style="width: {{ max(2, (int) round($count / $maxCategoryCount * 100)) }}%"></span>
+                                    </span>
+                                    <span class="w-6 shrink-0 text-right text-xs font-medium tabular-nums">{{ $count }}</span>
+                                </a>
+                            </li>
                         @endforeach
-                    </div>
-                    {{-- Accessible alternative to the chart. The sr-only wrapper
-                         hides reliably: clipping the <table>/<caption> boxes directly
-                         is not honoured by every browser. --}}
-                    <div class="sr-only">
-                        <table>
-                            <caption>Tech skills per category</caption>
-                            <thead><tr><th scope="col">Category</th><th scope="col">Skills</th></tr></thead>
-                            <tbody>
-                                @foreach ($skillsByCategory as $category => $count)
-                                    <tr><td>{{ ucfirst($category) }}</td><td class="tabular-nums">{{ $count }}</td></tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                    </ul>
                 </div>
             @else
                 <div class="p-10 text-center text-sm text-gray-500 dark:text-gray-400">
