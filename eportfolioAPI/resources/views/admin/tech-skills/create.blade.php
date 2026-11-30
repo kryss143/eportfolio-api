@@ -28,13 +28,13 @@
                 <label for="category" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Category <span class="text-red-500">*</span></label>
                 <select id="category" name="category" required
                     class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('category') aria-invalid="true" aria-describedby="category-error" @enderror>
-                @error('category')
-                    <p id="category-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
-                @enderror
                     @foreach ($categories as $cat)
                         <option value="{{ $cat->value }}" {{ old('category') === $cat->value ? 'selected' : '' }}>{{ ucfirst($cat->value) }}</option>
                     @endforeach
                 </select>
+                @error('category')
+                    <p id="category-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                @enderror
             </div>
             <div>
                 <label for="logo" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Logo Path <span class="text-red-500">*</span></label>

@@ -114,8 +114,8 @@ class AdminDashboardRevampTest extends TestCase
 
         $response->assertOk();
         $response->assertDontSee('All published', false);
-        $response->assertSee('1 draft(s) to publish', false);
-        $response->assertSee('1 draft blog post(s) unpublished', false);
+        $response->assertSee('1 draft to publish', false);
+        $response->assertSee('1 draft blog post unpublished', false);
     }
 
     public function test_dashboard_shows_persistent_sample_data_marker_when_mongo_unavailable(): void

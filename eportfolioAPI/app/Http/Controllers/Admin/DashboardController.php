@@ -76,7 +76,7 @@ class DashboardController extends Controller
 
         if ($draftBlogCount > 0) {
             $needsAttention[] = [
-                'message' => "{$draftBlogCount} draft blog post(s) unpublished",
+                'message' => $draftBlogCount.' '.\Illuminate\Support\Str::plural('draft blog post', $draftBlogCount).' unpublished',
                 'link' => route('admin.blogs.index'),
                 'type' => 'warning',
             ];
@@ -88,15 +88,16 @@ class DashboardController extends Controller
 
         if ($noGithub > 0) {
             $needsAttention[] = [
-                'message' => "{$noGithub} project(s) missing GitHub link",
+                'message' => $noGithub.' '.\Illuminate\Support\Str::plural('project', $noGithub).' missing a GitHub link',
                 'link' => route('admin.projects.index'),
                 'type' => 'warning',
             ];
         }
 
         if ($projectsByStatus['in-progress'] > 0) {
+            $count = $projectsByStatus['in-progress'];
             $needsAttention[] = [
-                'message' => "{$projectsByStatus['in-progress']} project(s) in progress",
+                'message' => $count.' '.\Illuminate\Support\Str::plural('project', $count).' in progress',
                 'link' => route('admin.projects.index'),
                 'type' => 'info',
             ];

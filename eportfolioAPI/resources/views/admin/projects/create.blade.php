@@ -58,12 +58,12 @@
                     <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status <span class="text-red-500">*</span></label>
                     <select id="status" name="status" required
                         class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('status') aria-invalid="true" aria-describedby="status-error" @enderror>
-                    @error('status')
-                        <p id="status-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
-                    @enderror
                         <option value="built" {{ old('status') === 'built' ? 'selected' : '' }}>Built</option>
                         <option value="in-progress" {{ old('status') === 'in-progress' ? 'selected' : '' }}>In Progress</option>
                     </select>
+                    @error('status')
+                        <p id="status-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
                 </div>
                 <div class="flex items-end">
                     <label class="flex items-center gap-2 cursor-pointer">

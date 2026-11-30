@@ -110,7 +110,7 @@
     <div class="mt-8 border-t border-gray-200 dark:border-gray-700 pt-6">
         <h2 class="text-sm font-medium text-red-600 dark:text-red-400">Delete entry</h2>
         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">This permanently removes the work history entry.</p>
-        <form method="POST" action="{{ route('admin.work-histories.destroy', $workHistory) }}" class="mt-3" onsubmit="return confirm('Delete this work history entry?')">
+        <form method="POST" action="{{ route('admin.work-histories.destroy', $workHistory) }}" class="mt-3" data-confirm="Delete this work history entry?">
             @csrf
             @method('DELETE')
             <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg">Delete entry</button>

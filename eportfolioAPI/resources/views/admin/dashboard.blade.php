@@ -32,7 +32,15 @@
         <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
             <div class="text-sm text-gray-500 dark:text-gray-400">Blog posts</div>
             <div class="mt-1 text-2xl font-semibold tabular-nums">{{ $stats['blogs'] }}</div>
-            <div class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ $draftBlogCount > 0 ? $draftBlogCount.' draft(s) to publish' : 'All published' }}</div>
+            <div class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                @if ($stats['blogs'] === 0)
+                    No posts yet
+                @elseif ($draftBlogCount > 0)
+                    {{ $draftBlogCount }} {{ \Illuminate\Support\Str::plural('draft', $draftBlogCount) }} to publish
+                @else
+                    All published
+                @endif
+            </div>
         </div>
         <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
             <div class="text-sm text-gray-500 dark:text-gray-400">Tech skills</div>
@@ -94,7 +102,7 @@
                     @endforeach
                 </ul>
             @else
-                <div class="p-10 text-center text-sm text-gray-500 dark:text-gray-400">Everything looks good!</div>
+                <div class="p-10 text-center text-sm text-gray-500 dark:text-gray-400">Nothing needs attention.</div>
             @endif
         </section>
     </div>
@@ -143,8 +151,10 @@
                         </li>
                     @endforeach
                 </ul>
+            @elseif (! $mongoWritable)
+                <div class="p-10 text-center text-sm text-gray-500 dark:text-gray-400">Activity unavailable while MongoDB is offline.</div>
             @else
-                <div class="p-10 text-center text-sm text-gray-500 dark:text-gray-400">No activity yet.</div>
+                <div class="p-10 text-center text-sm text-gray-500 dark:text-gray-400">No activity recorded yet.</div>
             @endif
         </section>
     </div>
