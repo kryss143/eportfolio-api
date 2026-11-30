@@ -54,16 +54,20 @@
                             </div>
                         @endforeach
                     </div>
-                    {{-- Accessible alternative to the chart --}}
-                    <table class="sr-only">
-                        <caption>Tech skills per category</caption>
-                        <thead><tr><th scope="col">Category</th><th scope="col">Skills</th></tr></thead>
-                        <tbody>
-                            @foreach ($skillsByCategory as $category => $count)
-                                <tr><td>{{ ucfirst($category) }}</td><td class="tabular-nums">{{ $count }}</td></tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                    {{-- Accessible alternative to the chart. The sr-only wrapper
+                         hides reliably: clipping the <table>/<caption> boxes directly
+                         is not honoured by every browser. --}}
+                    <div class="sr-only">
+                        <table>
+                            <caption>Tech skills per category</caption>
+                            <thead><tr><th scope="col">Category</th><th scope="col">Skills</th></tr></thead>
+                            <tbody>
+                                @foreach ($skillsByCategory as $category => $count)
+                                    <tr><td>{{ ucfirst($category) }}</td><td class="tabular-nums">{{ $count }}</td></tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             @else
                 <div class="p-10 text-center text-sm text-gray-500 dark:text-gray-400">
