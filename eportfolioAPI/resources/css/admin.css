@@ -22,3 +22,14 @@
     outline: 2px solid var(--color-indigo-500);
     outline-offset: 2px;
 }
+
+/* Preflight sets ::placeholder to 50% of the text colour, which lands at 3.40:1
+   on white and 3.92:1 on the dark input fill — below AA. One rule replaces it
+   for every field, including ones added later. */
+::placeholder {
+    color: var(--color-gray-500);
+}
+
+.dark ::placeholder {
+    color: var(--color-gray-300);
+}

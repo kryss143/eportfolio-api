@@ -12,7 +12,7 @@
     <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
             <h1 class="text-xl font-semibold">Overview</h1>
-            <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">Portfolio content at a glance. Updated {{ now()->diffForHumans() }}.</p>
+            <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">Portfolio content at a glance.</p>
         </div>
     </div>
 

@@ -13,6 +13,11 @@ html {
     scroll-padding-top: 3.5rem;
 }
 
+:where(a, button):focus-visible {
+    outline: 2px solid oklch(67.3% 0.182 276.935);
+    outline-offset: 2px;
+}
+
 /* Card reveal. The hidden state only exists once the script arms it, so a
    failed or blocked script leaves the work visible instead of blank. */
 .reveal-armed {

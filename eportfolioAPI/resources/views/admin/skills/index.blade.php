@@ -4,7 +4,7 @@
 <div class="space-y-4">
     <div class="flex items-end justify-between gap-4 flex-wrap">
         <div>
-            <h1 class="text-2xl font-semibold">Skills</h1>
+            <h1 class="text-xl font-semibold">Skills</h1>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Skill categories for your portfolio.</p>
         </div>
         <a href="{{ route('admin.skills.edit') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg">
@@ -15,9 +15,9 @@
 
     @if ($skills)
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            @foreach (['proficient', 'familiar', 'authentication', 'architecture', 'toolsPlatforms', 'practices', 'ai'] as $category)
-                <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-5">
-                    <h3 class="text-sm font-semibold capitalize mb-3">{{ str_replace('_', ' ', $category) }}</h3>
+            @foreach (['proficient' => 'Proficient', 'familiar' => 'Familiar', 'authentication' => 'Authentication', 'architecture' => 'Architecture', 'toolsPlatforms' => 'Tools & Platforms', 'practices' => 'Practices', 'ai' => 'AI'] as $category => $label)
+                <div class="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+                    <h3 class="text-sm font-semibold mb-3">{{ $label }}</h3>
                     <div class="flex flex-wrap gap-1.5">
                         @foreach ($skills->$category as $skill)
                             <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">{{ $skill }}</span>
@@ -30,9 +30,9 @@
             @endforeach
         </div>
     @else
-        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-8 text-center">
-            <p class="text-sm text-gray-500 mb-2">No skills configured yet.</p>
-            <a href="{{ route('admin.skills.edit') }}" class="text-sm text-indigo-600 hover:underline">Set up skills</a>
+        <div class="rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-8 text-center">
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">No skills configured yet.</p>
+            <a href="{{ route('admin.skills.edit') }}" class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">Set up skills</a>
         </div>
     @endif
 </div>

@@ -14,7 +14,7 @@
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        @foreach ($metrics as $metric)
+        @forelse ($metrics as $metric)
             <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
                 <div class="text-sm text-gray-500 dark:text-gray-400">{{ $metric->label }}</div>
                 <div class="text-3xl font-semibold mt-1 tabular-nums">{{ number_format($metric->value) }}{{ $metric->suffix ?? '' }}</div>
@@ -28,7 +28,14 @@
                 <span class="mt-3 text-xs text-gray-500 dark:text-gray-400" title="Saving unavailable — {{ $mongoAvailable ? 'primary unreachable' : 'MongoDB unreachable' }}">Read-only</span>
                 @endif
             </div>
-        @endforeach
+        @empty
+            <div class="col-span-full rounded-xl border border-gray-200 bg-white p-8 text-center dark:border-gray-800 dark:bg-gray-900">
+                <p class="text-sm text-gray-500 dark:text-gray-400">No metrics yet.</p>
+                @if ($mongoWritable)
+                    <a href="{{ route('admin.metrics.create') }}" class="mt-2 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400">Add your first metric</a>
+                @endif
+            </div>
+        @endforelse
     </div>
 </div>
 @endsection

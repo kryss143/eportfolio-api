@@ -21,7 +21,7 @@
         {{-- Toolbar --}}
         <form method="GET" class="flex flex-wrap items-center gap-2 border-b border-gray-200 p-3 dark:border-gray-800">
             <input type="search" id="search" name="search" value="{{ request('search') }}" placeholder="Search projects…" aria-label="Search projects"
-                class="h-9 w-64 rounded-lg border border-gray-300 bg-transparent px-3 text-sm placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:border-gray-700">
+                class="h-9 w-64 rounded-lg border border-gray-300 bg-transparent px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:border-gray-700">
             <label class="sr-only" for="status">Status</label>
             <select id="status" name="status" class="h-9 rounded-lg border border-gray-300 bg-white px-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900">
                 <option value="">All statuses</option>

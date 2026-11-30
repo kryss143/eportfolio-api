@@ -10,7 +10,7 @@
     </div>
 
     @if ($errors->any())
-        <div class="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm">
+        <div role="alert" tabindex="-1" data-error-summary class="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm">
             <p class="font-medium mb-1">Please fix the following errors:</p>
             <ul class="list-disc list-inside">
                 @foreach ($errors->all() as $error)
@@ -23,32 +23,44 @@
     <form method="POST" action="{{ route('admin.projects.store') }}" enctype="multipart/form-data" class="space-y-5">
         @csrf
 
-        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-5 space-y-4">
+        <div class="rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-5 space-y-4">
             <h2 class="text-sm font-semibold border-b border-gray-200 dark:border-gray-700 pb-2">Basic Information</h2>
 
             <div>
                 <label for="title" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title <span class="text-red-500">*</span></label>
                 <input type="text" id="title" name="title" value="{{ old('title') }}" required
-                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('title') aria-invalid="true" aria-describedby="title-error" @enderror>
+                @error('title')
+                    <p id="title-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description <span class="text-red-500">*</span></label>
                 <textarea id="description" name="description" rows="3" required
-                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">{{ old('description') }}</textarea>
+                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('description') aria-invalid="true" aria-describedby="description-error" @enderror>{{ old('description') }}</textarea>
+                    @error('description')
+                        <p id="description-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
             </div>
 
             <div>
                 <label for="outcome" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Outcome <span class="text-red-500">*</span></label>
                 <textarea id="outcome" name="outcome" rows="2" required
-                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">{{ old('outcome') }}</textarea>
+                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('outcome') aria-invalid="true" aria-describedby="outcome-error" @enderror>{{ old('outcome') }}</textarea>
+                    @error('outcome')
+                        <p id="outcome-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                     <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status <span class="text-red-500">*</span></label>
                     <select id="status" name="status" required
-                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('status') aria-invalid="true" aria-describedby="status-error" @enderror>
+                    @error('status')
+                        <p id="status-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
                         <option value="built" {{ old('status') === 'built' ? 'selected' : '' }}>Built</option>
                         <option value="in-progress" {{ old('status') === 'in-progress' ? 'selected' : '' }}>In Progress</option>
                     </select>
@@ -62,49 +74,66 @@
                 <div>
                     <label for="priority" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Homepage Priority</label>
                     <input type="number" id="priority" name="priority" value="{{ old('priority', 0) }}" min="0"
-                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('priority') aria-invalid="true" aria-describedby="priority-error" @enderror>
+                    @error('priority')
+                        <p id="priority-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Lower numbers appear first on the homepage. Leave blank for no priority.</p>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-5 space-y-4">
+        <div class="rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-5 space-y-4">
             <h2 class="text-sm font-semibold border-b border-gray-200 dark:border-gray-700 pb-2">Links & Media</h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="githubLink" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">GitHub URL</label>
                     <input type="url" id="githubLink" name="githubLink" value="{{ old('githubLink') }}"
-                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('githubLink') aria-invalid="true" aria-describedby="githubLink-error" @enderror>
+                    @error('githubLink')
+                        <p id="githubLink-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
                 </div>
                 <div>
                     <label for="demoLink" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Demo URL</label>
                     <input type="url" id="demoLink" name="demoLink" value="{{ old('demoLink') }}"
-                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('demoLink') aria-invalid="true" aria-describedby="demoLink-error" @enderror>
+                    @error('demoLink')
+                        <p id="demoLink-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
                 </div>
             </div>
 
             <div>
                 <label for="image" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Project Image</label>
                 <input type="file" id="image" name="image" accept="image/*"
-                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 dark:file:bg-indigo-900/30 dark:file:text-indigo-300 hover:file:bg-indigo-100">
+                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 dark:file:bg-indigo-900/30 dark:file:text-indigo-300 hover:file:bg-indigo-100" @error('image') aria-invalid="true" aria-describedby="image-error" @enderror>
+                @error('image')
+                    <p id="image-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                @enderror
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Max 2MB. JPG, PNG, or WebP.</p>
             </div>
         </div>
 
-        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-5 space-y-4">
+        <div class="rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-5 space-y-4">
             <h2 class="text-sm font-semibold border-b border-gray-200 dark:border-gray-700 pb-2">Technologies & Metrics</h2>
 
             <div>
-                <label for="technologies" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Technologies <span class="text-red-500">*</span></label>
-                <input type="text" id="technologies" name="technologies[]" value="{{ old('technologies.0') }}" required placeholder="e.g. React"
-                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 mb-2">
-                <input type="text" name="technologies[]" value="{{ old('technologies.1') }}" placeholder="e.g. Tailwind CSS"
-                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 mb-2">
-                <input type="text" name="technologies[]" value="{{ old('technologies.2') }}" placeholder="e.g. Node.js"
-                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 mb-2">
-                <input type="text" name="technologies[]" value="{{ old('technologies.3') }}" placeholder="e.g. PostgreSQL"
-                    class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                <fieldset>
+                    <legend class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Technologies <span class="text-red-500">*</span></legend>
+                    <div class="space-y-2">
+                        <input type="text" id="technologies-0" name="technologies[]" value="{{ old('technologies.0') }}" required aria-label="Technology 1" placeholder="e.g. React"
+                            class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 @error('technologies.0') border-red-500 dark:border-red-500 @enderror" @error('technologies.0') aria-invalid="true" aria-describedby="technologies-0-error" @enderror>
+                        @error('technologies.0')<p id="technologies-0-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
+                        <input type="text" id="technologies-1" name="technologies[]" value="{{ old('technologies.1') }}" aria-label="Technology 2" placeholder="e.g. Tailwind CSS"
+                            class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                        <input type="text" id="technologies-2" name="technologies[]" value="{{ old('technologies.2') }}" aria-label="Technology 3" placeholder="e.g. Node.js"
+                            class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                        <input type="text" id="technologies-3" name="technologies[]" value="{{ old('technologies.3') }}" aria-label="Technology 4" placeholder="e.g. PostgreSQL"
+                            class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </fieldset>
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Add each technology on a separate line.</p>
             </div>
 

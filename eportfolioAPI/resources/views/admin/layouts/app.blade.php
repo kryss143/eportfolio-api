@@ -152,5 +152,11 @@
             </main>
         </div>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var summary = document.querySelector('[data-error-summary]');
+            if (summary) { summary.focus(); }
+        });
+    </script>
 </body>
 </html>

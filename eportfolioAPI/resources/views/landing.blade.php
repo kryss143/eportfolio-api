@@ -21,12 +21,12 @@
 
     {{-- Nav --}}
     <nav class="fixed top-0 w-full z-50 bg-gray-950/80 backdrop-blur-md border-b border-gray-800/50">
-        <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-14 py-2 sm:py-0 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <a href="#" class="font-bold text-lg">Kryss<span class="text-indigo-400">.</span></a>
-            <div class="flex items-center gap-6 text-sm text-gray-400">
-                <a href="#projects" class="hover:text-white transition-colors">Projects</a>
-                <a href="#skills" class="hover:text-white transition-colors">Skills</a>
-                <a href="#blog" class="hover:text-white transition-colors">Blog</a>
+            <div class="flex items-center gap-4 sm:gap-6 text-sm text-gray-400">
+                <a href="#projects" class="hidden sm:inline hover:text-white transition-colors">Projects</a>
+                <a href="#skills" class="hidden sm:inline hover:text-white transition-colors">Skills</a>
+                <a href="#blog" class="hidden sm:inline hover:text-white transition-colors">Blog</a>
                 <a href="{{ route('admin.login') }}" class="px-3 py-1.5 border border-gray-700 rounded-lg hover:border-indigo-400 hover:text-indigo-400 transition-colors text-xs">Admin</a>
             </div>
         </div>
@@ -38,7 +38,7 @@
     <section class="min-h-screen flex items-center justify-center px-6 pt-14">
         <div class="max-w-3xl text-center">
             <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-indigo-400 text-xs font-medium mb-6">
-                <span class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-pulse"></span>
+                <span class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-pulse motion-reduce:animate-none"></span>
                 Available for opportunities
             </div>
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">

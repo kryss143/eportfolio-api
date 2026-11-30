@@ -8,7 +8,7 @@
     </div>
 
     @if ($errors->any())
-        <div class="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm">
+        <div role="alert" tabindex="-1" data-error-summary class="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm">
             <ul class="list-disc list-inside">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
         </div>
     @endif
@@ -16,7 +16,7 @@
     <form method="POST" action="{{ route('admin.skills.update') }}" class="space-y-5">
         @csrf
         @method('PUT')
-        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-5 space-y-5">
+        <div class="rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-5 space-y-5">
             @foreach (['proficient', 'familiar', 'authentication', 'architecture', 'toolsPlatforms', 'practices', 'ai'] as $category)
                 <div>
                     <label for="{{ $category }}" class="block text-sm font-semibold capitalize mb-1">{{ str_replace('_', ' ', $category) }}</label>

@@ -18,7 +18,7 @@
     <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
         <form method="GET" class="flex flex-wrap items-center gap-2 border-b border-gray-200 p-3 dark:border-gray-800">
             <input type="search" id="search" name="search" value="{{ request('search') }}" placeholder="Search title, org, location…" aria-label="Search work history"
-                class="h-9 w-72 rounded-lg border border-gray-300 bg-transparent px-3 text-sm placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:border-gray-700">
+                class="h-9 w-72 rounded-lg border border-gray-300 bg-transparent px-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500 dark:border-gray-700">
             <button type="submit" class="h-9 rounded-lg border border-gray-300 px-3 text-sm font-medium hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-white/5">Filter</button>
             @if (request('search'))
                 <a href="{{ route('admin.work-histories.index') }}" class="h-9 rounded-lg px-3 text-sm leading-9 text-gray-500 hover:underline dark:text-gray-400">Clear</a>
