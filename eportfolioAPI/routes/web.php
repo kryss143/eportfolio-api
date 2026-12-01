@@ -28,6 +28,12 @@ Route::middleware('guest')->prefix('admin')->name('admin.')->group(function () {
     // Bug #6 (2026-09-25): rate-limit credential attempts — 5 per minute per
     // IP; Auth::attempt() does no throttling of its own.
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+
+    // Forgot password (guest)
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
+    Route::get('/reset-password/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
 });
 
 // Admin authenticated
@@ -58,6 +64,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('tech-skills', TechSkillController::class);
     Route::post('tech-skills/bulk-delete', [TechSkillController::class, 'bulkDelete'])->name('tech-skills.bulk-delete');
 
+    Route::match(['post', 'patch', 'put'], 'work-histories/reorder', [WorkHistoryController::class, 'reorder'])->name('work-histories.reorder');
+    Route::match(['post', 'patch', 'put'], 'work-histories/order', [WorkHistoryController::class, 'reorder'])->name('work-histories.order');
+    Route::match(['post', 'patch', 'put'], 'work-histories/update-order', [WorkHistoryController::class, 'reorder'])->name('work-histories.update-order');
     Route::resource('work-histories', WorkHistoryController::class)->except(['show']);
     Route::post('work-histories/bulk-delete', [WorkHistoryController::class, 'bulkDelete'])->name('work-histories.bulk-delete');
 

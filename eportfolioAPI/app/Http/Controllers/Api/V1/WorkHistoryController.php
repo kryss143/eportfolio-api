@@ -19,7 +19,7 @@ class WorkHistoryController extends Controller
         ]);
 
         $workHistories = $this->withFallback(
-            fn () => WorkHistory::orderBy('created_at', 'desc')->paginate($validated['per_page'] ?? 15),
+            fn () => WorkHistory::orderBy('order', 'asc')->orderBy('created_at', 'desc')->paginate($validated['per_page'] ?? 15),
             'work_histories'
         );
 

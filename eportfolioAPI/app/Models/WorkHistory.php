@@ -18,9 +18,11 @@ class WorkHistory extends Model
         'bullets',
         'icon',
         'orgIcon',
+        'order',
     ];
 
     protected $casts = [
         'bullets' => 'json',
+        'order' => 'integer',
     ];
 }

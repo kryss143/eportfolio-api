@@ -24,11 +24,13 @@
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
         <!-- The whole app runs on MongoDB (default connection, sessions,
-             cache, queue). Tests share the live cluster but isolate into the
-             dedicated eportfolio_testing database; TestCase refuses to run
-             against any other database because the suite DROPS collections.
-             Keep a db name for the config the framework boots. -->
+             cache, queue). Tests use the local MongoDB (the suite DROPS
+             databases, which the Atlas user is not allowed to do) and isolate
+             into the dedicated eportfolio_testing database; TestCase refuses
+             to run against any other database because the suite DROPS
+             collections. Keep a db name for the config the framework boots. -->
         <env name="DB_CONNECTION" value="mongodb"/>
+        <env name="MONGODB_URI" value="mongodb://127.0.0.1:27017" force="true"/>
         <env name="MONGODB_DATABASE" value="eportfolio_testing" force="true"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>

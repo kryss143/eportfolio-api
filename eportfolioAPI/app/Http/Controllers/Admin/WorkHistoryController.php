@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\WorkHistory;
 use App\Services\MockDataService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -47,9 +48,13 @@ class WorkHistoryController extends Controller
             'sort' => ['sometimes', 'in:title,org,date,created_at'],
             'direction' => ['sometimes', 'in:asc,desc'],
         ]);
-        $sort = $validated['sort'] ?? 'created_at';
-        $direction = $validated['direction'] ?? 'desc';
-        $query->orderBy($sort, $direction);
+
+        if (isset($validated['sort'])) {
+            $query->orderBy($validated['sort'], $validated['direction'] ?? 'desc');
+        } else {
+            // Rows are draggable; the saved order wins, newest first as a tie-break.
+            $query->orderBy('order', 'asc')->orderBy('created_at', 'desc');
+        }
 
         $workHistories = $query->paginate(15)->withQueryString();
 
@@ -104,6 +109,32 @@ class WorkHistoryController extends Controller
 
         return redirect()->route('admin.work-histories.index')
             ->with('success', 'Work history entry deleted successfully.');
+    }
+
+    public function reorder(Request $request): RedirectResponse|JsonResponse
+    {
+        if ($redirect = $this->denyWhenMongoDown('admin.work-histories.index')) {
+            return $redirect;
+        }
+
+        // Accept `ids` (preferred) or `order` so both fetch and form clients work.
+        $request->merge(['ids' => $request->input('ids', $request->input('order'))]);
+
+        $validated = $request->validate([
+            'ids' => ['required', 'array', 'min:1'],
+            'ids.*' => ['required', 'string', 'max:255'],
+        ]);
+
+        foreach ($validated['ids'] as $position => $id) {
+            WorkHistory::where('_id', $id)->update(['order' => $position]);
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json(['status' => 'ok']);
+        }
+
+        return redirect()->route('admin.work-histories.index')
+            ->with('success', 'Work history order saved.');
     }
 
     public function bulkDelete(Request $request): RedirectResponse

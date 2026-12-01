@@ -38,9 +38,9 @@
                             <th scope="col" class="px-4 py-2.5 font-medium"><span class="sr-only">Actions</span></th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                    <tbody id="work-history-body" class="divide-y divide-gray-100 dark:divide-gray-800">
                         @foreach ($workHistories as $entry)
-                            <tr class="hover:bg-gray-50 dark:hover:bg-white/5">
+                            <tr draggable="true" data-id="{{ $entry->_id ?? $entry->id }}" data-work-history-id="{{ $entry->_id ?? $entry->id }}" class="hover:bg-gray-50 dark:hover:bg-white/5 cursor-move cursor-grab">
                                 <td class="px-4 py-2.5">
                                     <div class="font-medium">{{ $entry->title }}</div>
                                     <div class="text-xs text-gray-500 dark:text-gray-400">icon: {{ $entry->icon }}</div>
@@ -77,6 +77,53 @@
             </div>
             @if ($workHistories->hasPages())
                 <div class="border-t border-gray-200 px-4 py-3 dark:border-gray-800">{{ $workHistories->links() }}</div>
+            @endif
+            @if ($mongoWritable)
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        var tbody = document.getElementById('work-history-body');
+                        if (!tbody) return;
+                        var dragging = null;
+                        tbody.addEventListener('dragstart', function (e) {
+                            var tr = e.target.closest('tr');
+                            if (!tr) return;
+                            dragging = tr;
+                            tr.classList.add('opacity-50');
+                            if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; }
+                        });
+                        tbody.addEventListener('dragover', function (e) {
+                            e.preventDefault();
+                            if (!dragging) return;
+                            var tr = e.target.closest('tr');
+                            if (!tr || tr === dragging) return;
+                            var rect = tr.getBoundingClientRect();
+                            var before = (e.clientY - rect.top) < (rect.height / 2);
+                            tbody.insertBefore(dragging, before ? tr : tr.nextSibling);
+                        });
+                        tbody.addEventListener('drop', function (e) {
+                            e.preventDefault();
+                        });
+                        tbody.addEventListener('dragend', function () {
+                            if (!dragging) return;
+                            dragging.classList.remove('opacity-50');
+                            dragging = null;
+                            var ids = Array.prototype.map.call(tbody.querySelectorAll('tr[data-id]'), function (tr) {
+                                return tr.getAttribute('data-id');
+                            });
+                            var token = (document.querySelector('meta[name="csrf-token"]') || {}).content;
+                            fetch('{{ route('admin.work-histories.reorder') }}', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': token || '',
+                                    'Accept': 'application/json',
+                                    'X-Requested-With': 'XMLHttpRequest'
+                                },
+                                body: JSON.stringify({ ids: ids })
+                            }).catch(function () {});
+                        });
+                    });
+                </script>
             @endif
         @else
             <div class="p-10 text-center text-sm text-gray-500 dark:text-gray-400">
