@@ -15,20 +15,14 @@
             @php
                 $avatarPath = $user->avatar ?? $user->photo ?? $user->image ?? $user->profile_photo ?? $user->profile_image ?? $user->avatar_path;
             @endphp
-            <label for="avatar" class="group relative block h-24 w-24 cursor-pointer">
-                @if ($avatarPath)
-                    <img src="{{ $avatarPath }}" alt="Profile photo"
-                        class="h-24 w-24 rounded-full object-cover border border-gray-200 dark:border-gray-700">
-                @else
-                    <span class="flex h-24 w-24 items-center justify-center rounded-full bg-indigo-100 text-2xl font-semibold text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-300 border border-gray-200 dark:border-gray-700">
-                        {{ strtoupper(substr($user->name ?? 'A', 0, 1)) }}
-                    </span>
-                @endif
-                <span class="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
-                    Change
+            @if ($avatarPath)
+                <img src="{{ $avatarPath }}" alt="Profile photo"
+                    class="h-24 w-24 rounded-full object-cover border border-gray-200 dark:border-gray-700">
+            @else
+                <span class="flex h-24 w-24 items-center justify-center rounded-full bg-indigo-100 text-2xl font-semibold text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-300 border border-gray-200 dark:border-gray-700">
+                    {{ strtoupper(substr($user->name ?? 'A', 0, 1)) }}
                 </span>
-            </label>
-            <p class="mt-2 text-center text-xs text-gray-500 dark:text-gray-400">Hover to upload</p>
+            @endif
         </div>
 
         <div class="min-w-0 flex-1">
@@ -62,6 +56,26 @@
             @error('avatar')
                 <p id="avatar-error" class="text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
             @enderror
+
+            @php
+                $avatarPath = $user->avatar ?? $user->photo ?? $user->image ?? $user->profile_photo ?? $user->profile_image ?? $user->avatar_path;
+            @endphp
+            <div class="flex items-center gap-4">
+                <label for="avatar" class="group relative block h-16 w-16 cursor-pointer">
+                    @if ($avatarPath)
+                        <img src="{{ $avatarPath }}" alt="Profile photo"
+                            class="h-16 w-16 rounded-full object-cover border border-gray-200 dark:border-gray-700">
+                    @else
+                        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 text-lg font-semibold text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-300 border border-gray-200 dark:border-gray-700">
+                            {{ strtoupper(substr($user->name ?? 'A', 0, 1)) }}
+                        </span>
+                    @endif
+                    <span class="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
+                        Change
+                    </span>
+                </label>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Hover to upload</p>
+            </div>
 
             <div>
                 <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Name</label>
