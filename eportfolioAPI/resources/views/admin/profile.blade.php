@@ -16,7 +16,7 @@
             @endphp
             <label for="avatar" class="group relative block h-24 w-24 cursor-pointer">
                 @if ($avatarPath)
-                    <img src="/storage/{{ ltrim($avatarPath, '/') }}" alt="Profile photo"
+                    <img src="{{ $avatarPath }}" alt="Profile photo"
                         class="h-24 w-24 rounded-full object-cover border border-gray-200 dark:border-gray-700">
                 @else
                     <span class="flex h-24 w-24 items-center justify-center rounded-full bg-indigo-100 text-2xl font-semibold text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-300 border border-gray-200 dark:border-gray-700">

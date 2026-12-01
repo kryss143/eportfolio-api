@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -50,17 +49,15 @@ class ProfileController extends Controller
         $validated = $request->validate($rules);
 
         if ($photoField && $request->hasFile($photoField)) {
-            $oldPhoto = $user->avatar ?? $user->photo ?? $user->image ?? $user->profile_photo ?? $user->profile_image ?? $user->avatar_path;
-            if ($oldPhoto && Storage::disk('public')->exists($oldPhoto)) {
-                Storage::disk('public')->delete($oldPhoto);
-            }
-            $path = $request->file($photoField)->store('avatars', 'public');
-            $user->avatar = $path;
-            $user->photo = $path;
-            $user->image = $path;
-            $user->profile_photo = $path;
-            $user->profile_image = $path;
-            $user->avatar_path = $path;
+            $file = $request->file($photoField);
+            $mime = $file->getMimeType() ?: 'image/png';
+            $dataUri = 'data:'.$mime.';base64,'.base64_encode((string) file_get_contents($file->getRealPath()));
+            $user->avatar = $dataUri;
+            $user->photo = $dataUri;
+            $user->image = $dataUri;
+            $user->profile_photo = $dataUri;
+            $user->profile_image = $dataUri;
+            $user->avatar_path = $dataUri;
         }
 
         if (! empty($validated['password'])) {
