@@ -7,6 +7,7 @@ use App\Models\Blog;
 use App\Models\TechSkill;
 use App\Models\User;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Hash;
 use Tests\Concerns\CleansMongoCollections;
 use Tests\TestCase;
 
@@ -31,7 +32,14 @@ class AdminDashboardRevampTest extends TestCase
 
     private function admin(): User
     {
-        return User::factory()->create(['is_admin' => true]);
+        return User::factory()->create([
+            'is_admin' => true,
+            'security_questions' => [
+                ['key' => 'first_pet', 'answer_hash' => Hash::make('fluffy')],
+                ['key' => 'birth_city', 'answer_hash' => Hash::make('springfield')],
+                ['key' => 'mother_maiden', 'answer_hash' => Hash::make('smith')],
+            ],
+        ]);
     }
 
     public function test_dashboard_renders_new_layout(): void

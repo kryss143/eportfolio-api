@@ -15,8 +15,6 @@ return new class extends Migration
             ['name' => 'uniq_email', 'key' => ['email' => 1], 'unique' => true],
         ]);
 
-        MongoSchema::createCollection('password_reset_tokens');
-
         MongoSchema::createCollection('sessions');
 
         MongoSchema::createCollection('rate_limits', [
@@ -27,7 +25,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        foreach (['users', 'password_reset_tokens', 'sessions', 'rate_limits'] as $collection) {
+        foreach (['users', 'sessions', 'rate_limits'] as $collection) {
             MongoSchema::dropCollection($collection);
         }
     }

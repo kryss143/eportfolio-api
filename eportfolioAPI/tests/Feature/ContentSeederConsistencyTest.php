@@ -229,7 +229,7 @@ class ContentSeederConsistencyTest extends TestCase
 
     public function test_admin_index_includes_priority_column(): void
     {
-        $admin = User::factory()->create(['is_admin' => true]);
+        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('smith')]]]);
 
         $response = $this->actingAs($admin)->get(route('admin.projects.index'));
 
@@ -248,7 +248,7 @@ class ContentSeederConsistencyTest extends TestCase
 
     public function test_admin_projects_can_be_sorted_by_priority(): void
     {
-        $admin = User::factory()->create(['is_admin' => true]);
+        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('smith')]]]);
 
         // Sort by priority ascending (default)
         $response = $this->actingAs($admin)->get(route('admin.projects.index', ['sort' => 'priority', 'direction' => 'asc']));

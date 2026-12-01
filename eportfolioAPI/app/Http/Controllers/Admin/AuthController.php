@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Hash;
+
 use MongoDB\Driver\Exception\AuthenticationException;
 use MongoDB\Driver\Exception\ConnectionException;
 use MongoDB\Driver\Exception\RuntimeException as MongoRuntimeException;
@@ -25,17 +27,14 @@ class AuthController extends Controller
         ]);
 
         try {
-            // Audit post-mongo Bug 3 (2026-09-28): the role check is part of the
-            // credential query, not a post-attempt branch. The previous flow
-            // attempt() → check is_admin → logout + distinct "You do not have
-            // admin access" error confirmed password validity to anyone probing
-            // /admin/login with a valid non-admin account (free credential
-            // oracle). Folding 'is_admin' into attempt() makes wrong-role take
-            // the identical generic-failure path — note the boolean: Mongo
-            // compares strictly, and the stored flag is a real bool, so int 1
-            // would never match (verified live).
             if (Auth::attempt($credentials + ['is_admin' => true], $request->boolean('remember'))) {
                 $request->session()->regenerate();
+
+                // A successful login clears any stale reset lockout.
+                $user = Auth::user();
+                if ($user instanceof User) {
+                    $user->clearResetLockout();
+                }
 
                 return redirect()->intended(route('admin.dashboard'));
             }
@@ -51,59 +50,118 @@ class AuthController extends Controller
 
     public function showForgotPassword()
     {
-        return view('admin.auth.forgot-password');
+        return view('admin.auth.forgot-password', [
+            'step' => 1,
+        ]);
     }
 
-    public function sendResetLink(Request $request)
+    /**
+     * Step 1: look up the email. If it resolves to an enrolled account,
+     * reveal its 3 question prompts and issue a short-lived signed token
+     * binding this flow. Otherwise generic failure (no enumeration).
+     */
+    public function lookupSecurityQuestions(Request $request)
     {
         $request->validate([
             'email' => ['required', 'email'],
         ]);
 
-        try {
-            $status = Password::sendResetLink($request->only('email'));
-        } catch (ConnectionException|AuthenticationException|MongoRuntimeException $e) {
-            // MongoDB outages should not expose internals or 500 — fall
-            // through to the generic broker status.
-            $status = Password::RESET_THROTTLED;
+        $user = User::where('email', $request->input('email'))->first();
+
+        if (! $user || ! $user->hasSecurityQuestions()) {
+            return back()->withErrors([
+                'email' => 'The provided details do not match our records.',
+            ])->onlyInput('email');
         }
 
-        return $status === Password::RESET_LINK_SENT
-            ? back()->with('status', __($status))
-            : back()->withErrors(['email' => __($status)]);
-    }
+        // Throttle is applied at the route level.
 
-    public function showResetPassword(Request $request, string $token)
-    {
-        return view('admin.auth.reset-password', [
-            'request' => $request,
-            'token' => $token,
+        $ttl = (int) config('security_questions.signed_token_ttl', 10);
+        $expires = now()->addMinutes($ttl)->timestamp;
+        $signature = hash_hmac('sha256', $user->email.'|'.$expires, (string) config('app.key'));
+
+        $questionsConfig = config('security_questions.questions', []);
+        $prompts = collect($user->security_questions)->map(function ($qa) use ($questionsConfig) {
+            return [
+                'key' => $qa['key'],
+                'text' => $questionsConfig[$qa['key']] ?? $qa['key'],
+            ];
+        })->all();
+
+        return view('admin.auth.forgot-password', [
+            'step' => 2,
+            'email' => $user->email,
+            'prompts' => $prompts,
+            'signed' => $signature,
+            'expires' => now()->addMinutes($ttl)->timestamp,
         ]);
     }
 
+    /**
+     * Step 2: validate signed token + answers + new password, then reset.
+     */
     public function resetPassword(Request $request)
     {
-        $request->validate([
-            'token' => ['required'],
+        $validated = $request->validate([
             'email' => ['required', 'email'],
+            'signed' => ['required', 'string'],
+            'expires' => ['required', 'integer'],
+            'answers' => ['required', 'array'],
             'password' => ['required', 'confirmed', 'min:8'],
         ]);
 
-        try {
-            $status = Password::reset(
-                $request->only('email', 'password', 'password_confirmation', 'token'),
-                function ($user, string $password) {
-                    $user->forceFill(['password' => $password])->save();
-                }
-            );
-        } catch (ConnectionException|AuthenticationException|MongoRuntimeException $e) {
-            $status = Password::INVALID_TOKEN;
+        $user = User::where('email', $validated['email'])->first();
+
+        $fail = function (string $message) {
+            return redirect()->route('admin.password.request')->withErrors(['email' => $message]);
+        };
+
+        // Verify signed token (reconstruct and check).
+        if (! $user || ! $user->hasSecurityQuestions()) {
+            return redirect()->route('admin.password.request')->withErrors(['email' => 'The provided details do not match our records.']);
         }
 
-        return $status === Password::PASSWORD_RESET
-            ? redirect()->route('admin.login')->with('status', __($status))
-            : back()->withErrors(['email' => __($status)]);
+        if ($user->isResetLocked()) {
+            return $fail('Too many failed attempts. Try again later.');
+        }
+
+        // Verify signature.
+        $expires = (int) $validated['expires'];
+        if ($expires < time()) {
+            return redirect()->route('admin.password.request')->withErrors(['email' => 'The reset link has expired. Start over.']);
+        }
+        $expected = hash_hmac('sha256', $validated['email'].'|'.$expires, (string) config('app.key'));
+        if (! hash_equals($expected, $validated['signed'])) {
+            return redirect()->route('admin.password.request')->withErrors(['email' => 'Invalid reset token. Start over.']);
+        }
+
+        // Validate answers: all 3 must match.
+        $stored = $user->security_questions;
+        $answers = $validated['answers'];
+
+        if (count($answers) !== count($stored)) {
+            $user->recordFailedReset();
+            return $fail('The provided details do not match our records.');
+        }
+
+        foreach ($stored as $i => $qa) {
+            $given = $answers[$i] ?? null;
+            if (! is_string($given) || ! Hash::check($this->normalizeAnswer($given), $qa['answer_hash'])) {
+                $user->recordFailedReset();
+                return $fail('The provided details do not match our records.');
+            }
+        }
+
+        // All good — reset password.
+        $user->forceFill([
+            'password' => Hash::make($validated['password']),
+        ])->save();
+
+        $user->clearResetLockout();
+
+        return redirect()->route('admin.login')->with('status', 'Your password has been reset. Sign in with your new password.');
     }
+
 
     public function logout(Request $request)
     {
@@ -112,5 +170,10 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('home');
+    }
+
+    private function normalizeAnswer(string $answer): string
+    {
+        return mb_strtolower(trim($answer));
     }
 }

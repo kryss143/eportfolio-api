@@ -69,7 +69,7 @@ class Audit20260928R3Test extends TestCase
 
     public function test_admin_projects_views_render_enum_status(): void
     {
-        $admin = User::factory()->create(['is_admin' => true]);
+        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('smith')]]]);
         $project = Project::create([
             'title' => 'Enum status project',
             'description' => 'Verifies enum status rendering.',
@@ -101,7 +101,7 @@ class Audit20260928R3Test extends TestCase
 
     public function test_index_views_still_receive_probe_variables(): void
     {
-        $admin = User::factory()->create(['is_admin' => true]);
+        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('smith')]]]);
 
         $response = $this->actingAs($admin)->get('/admin/projects');
 

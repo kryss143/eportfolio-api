@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureSecurityQuestionsEnrolled;
 use App\Http\Middleware\FlagDegradedResponse;
 use App\Http\Middleware\IsAdmin;
 use App\Http\Middleware\TrustProxies;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'admin' => IsAdmin::class,
+            'security_questions_enrolled' => EnsureSecurityQuestionsEnrolled::class,
         ]);
 
         $middleware->append(TrustProxies::class);

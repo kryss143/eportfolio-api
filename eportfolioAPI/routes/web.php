@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\SecurityQuestionController;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExperienceController;
@@ -29,16 +30,19 @@ Route::middleware('guest')->prefix('admin')->name('admin.')->group(function () {
     // IP; Auth::attempt() does no throttling of its own.
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
-    // Forgot password (guest)
+    // Forgot password (guest) — security-question flow
     Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
-    Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
-    Route::get('/reset-password/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
-    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
+    Route::post('/forgot-password', [AuthController::class, 'lookupSecurityQuestions'])->name('password.email')->middleware('throttle:5,1');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.reset')->middleware('throttle:5,1');
 });
 
 // Admin authenticated
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin', 'security_questions_enrolled'])->prefix('admin')->name('admin.')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Security questions enrollment / change
+    Route::get('/security-questions', [SecurityQuestionController::class, 'show'])->name('security-questions.show');
+    Route::post('/security-questions', [SecurityQuestionController::class, 'store'])->name('security-questions.store');
 
     // Dashboard
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
