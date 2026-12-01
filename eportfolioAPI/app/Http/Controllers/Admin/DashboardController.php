@@ -42,7 +42,7 @@ class DashboardController extends Controller
             $recentBlogs = Blog::orderByDesc('created_at')->limit(5)->get();
             $recentActivity = ActivityLog::with('user')
                 ->orderByDesc('created_at')
-                ->limit(10)
+                ->limit(5)
                 ->get();
         } else {
             // Use mock data
