@@ -106,7 +106,15 @@
                     <div class="relative" x-data="{ open: false }" @click.away="open = false" @keydown.escape.window="open = false">
                         <button type="button" @click="open = !open" :aria-expanded="open" aria-haspopup="menu"
                             class="flex items-center gap-2 rounded-lg p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800">
-                            <span class="grid size-7 place-items-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">{{ substr(auth()->user()->name ?? 'A', 0, 1) }}</span>
+                            @php
+                                $navUser = auth()->user();
+                                $navAvatar = $navUser?->avatar ?? $navUser?->photo ?? $navUser?->image ?? $navUser?->profile_photo ?? $navUser?->profile_image ?? $navUser?->avatar_path;
+                            @endphp
+                            @if ($navAvatar)
+                                <img src="{{ $navAvatar }}" alt="Profile photo" class="size-7 rounded-full object-cover border border-gray-200 dark:border-gray-700">
+                            @else
+                                <span class="grid size-7 place-items-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">{{ substr($navUser->name ?? 'A', 0, 1) }}</span>
+                            @endif
                             <span class="hidden text-sm font-medium sm:block">{{ auth()->user()->name ?? 'Admin' }}</span>
                         </button>
                         <div x-show="open" x-cloak x-transition.opacity.duration.100ms role="menu"
