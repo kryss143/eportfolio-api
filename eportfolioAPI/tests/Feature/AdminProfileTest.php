@@ -37,8 +37,8 @@ class AdminProfileTest extends TestCase
         $response = $this->actingAs($this->admin())->get(route('admin.profile'));
 
         $response->assertOk();
-        $response->assertSee("x-data=\"{ editing: false }\"", false);
-        $response->assertSee("@click=\"editing = !editing\"", false);
+        $response->assertSee('x-data="{ editing: false }"', false);
+        $response->assertSee('@click="editing = !editing"', false);
         $response->assertSee('x-show="editing"', false);
         $response->assertSee('Edit');
         $response->assertSee('id="profile-form"', false);
@@ -57,7 +57,7 @@ class AdminProfileTest extends TestCase
             ]);
 
         $response->assertOk();
-        $response->assertSee("x-data=\"{ editing: true }\"", false);
+        $response->assertSee('x-data="{ editing: true }"', false);
         $response->assertSee('The name field is required.');
     }
 
