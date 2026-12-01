@@ -5,14 +5,15 @@ namespace Tests\Feature;
 use App\Enums\ProjectStatus;
 use App\Http\Resources\ProjectResource;
 use App\Models\Blog;
-use App\Models\User;
 use App\Models\Experience;
 use App\Models\Metric;
 use App\Models\Project;
 use App\Models\Skill;
 use App\Models\TechSkill;
-use Illuminate\Http\Request;
+use App\Models\User;
 use App\Services\MockDataService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Tests\Concerns\CleansMongoCollections;
 use Tests\TestCase;
 
@@ -199,7 +200,7 @@ class ContentSeederConsistencyTest extends TestCase
         $projects = Project::query()->get();
 
         foreach ($projects as $project) {
-            $resource = ProjectResource::make($project)->toArray(new Request());
+            $resource = ProjectResource::make($project)->toArray(new Request);
 
             $this->assertArrayHasKey('priority', $resource, "ProjectResource must include 'priority' for \"{$project->title}\"");
         }
@@ -229,7 +230,7 @@ class ContentSeederConsistencyTest extends TestCase
 
     public function test_admin_index_includes_priority_column(): void
     {
-        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('smith')]]]);
+        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => Hash::make('smith')]]]);
 
         $response = $this->actingAs($admin)->get(route('admin.projects.index'));
 
@@ -248,7 +249,7 @@ class ContentSeederConsistencyTest extends TestCase
 
     public function test_admin_projects_can_be_sorted_by_priority(): void
     {
-        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('smith')]]]);
+        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => Hash::make('smith')]]]);
 
         // Sort by priority ascending (default)
         $response = $this->actingAs($admin)->get(route('admin.projects.index', ['sort' => 'priority', 'direction' => 'asc']));

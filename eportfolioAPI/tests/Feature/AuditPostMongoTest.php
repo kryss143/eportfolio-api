@@ -9,6 +9,7 @@ use App\Models\Skill;
 use App\Models\User;
 use App\Support\MongoSchema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Tests\Concerns\CleansMongoCollections;
 use Tests\TestCase;
 
@@ -69,9 +70,9 @@ class AuditPostMongoTest extends TestCase
             'password' => 'super-secret',
             'is_admin' => true,
             'security_questions' => [
-                ['key' => 'first_pet', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('fluffy')],
-                ['key' => 'birth_city', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('springfield')],
-                ['key' => 'mother_maiden', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('smith')],
+                ['key' => 'first_pet', 'answer_hash' => Hash::make('fluffy')],
+                ['key' => 'birth_city', 'answer_hash' => Hash::make('springfield')],
+                ['key' => 'mother_maiden', 'answer_hash' => Hash::make('smith')],
             ],
         ]);
 
@@ -149,7 +150,7 @@ class AuditPostMongoTest extends TestCase
         ActivityLog::where('event', 'deleted')->delete();
         $before = ActivityLog::where('event', 'deleted')->count();
 
-        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('smith')]]]);
+        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => Hash::make('smith')]]]);
         $this->actingAs($admin)
             ->post(route('admin.blogs.bulk-delete'), ['ids' => [(string) $a->_id, (string) $b->_id]])
             ->assertRedirect();
@@ -170,7 +171,7 @@ class AuditPostMongoTest extends TestCase
 
     public function test_bulk_delete_rejects_malformed_ids(): void
     {
-        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => \Illuminate\Support\Facades\Hash::make('smith')]]]);
+        $admin = User::factory()->create(['is_admin' => true, 'security_questions' => [['key' => 'first_pet', 'answer_hash' => Hash::make('fluffy')], ['key' => 'birth_city', 'answer_hash' => Hash::make('springfield')], ['key' => 'mother_maiden', 'answer_hash' => Hash::make('smith')]]]);
 
         foreach (['not-an-id', 'ZZZZ', 'a-f0-9-g-h-i-j'] as $junk) {
             $this->actingAs($admin)

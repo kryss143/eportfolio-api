@@ -180,4 +180,3 @@ class SecurityQuestionPasswordResetTest extends TestCase
         $this->assertTrue($user->isResetLocked());
     }
 }
-

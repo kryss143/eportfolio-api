@@ -7,7 +7,6 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-
 use MongoDB\Driver\Exception\AuthenticationException;
 use MongoDB\Driver\Exception\ConnectionException;
 use MongoDB\Driver\Exception\RuntimeException as MongoRuntimeException;
@@ -141,6 +140,7 @@ class AuthController extends Controller
 
         if (count($answers) !== count($stored)) {
             $user->recordFailedReset();
+
             return $fail('The provided details do not match our records.');
         }
 
@@ -148,6 +148,7 @@ class AuthController extends Controller
             $given = $answers[$i] ?? null;
             if (! is_string($given) || ! Hash::check($this->normalizeAnswer($given), $qa['answer_hash'])) {
                 $user->recordFailedReset();
+
                 return $fail('The provided details do not match our records.');
             }
         }
@@ -161,7 +162,6 @@ class AuthController extends Controller
 
         return redirect()->route('admin.login')->with('status', 'Your password has been reset. Sign in with your new password.');
     }
-
 
     public function logout(Request $request)
     {

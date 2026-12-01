@@ -112,6 +112,7 @@
                         <div x-show="open" x-cloak x-transition.opacity.duration.100ms role="menu"
                             class="absolute right-0 z-50 mt-2 w-48 rounded-xl border border-gray-200 bg-white py-1 shadow-lg dark:border-gray-800 dark:bg-gray-900">
                             <p class="truncate px-3 py-2 text-xs text-gray-500 dark:text-gray-400">{{ auth()->user()->email ?? '' }}</p>
+                            <a href="{{ route('admin.profile') }}" role="menuitem" class="block w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5">Profile</a>
                             <form method="POST" action="{{ route('admin.logout') }}">
                                 @csrf
                                 <button type="submit" role="menuitem" class="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5">Log out</button>

@@ -8,6 +8,8 @@ use App\Models\Blog;
 use App\Models\Project;
 use App\Models\TechSkill;
 use App\Services\MockDataService;
+use App\Support\MongoProbe;
+use Illuminate\Support\Str;
 
 class DashboardController extends Controller
 {
@@ -76,7 +78,7 @@ class DashboardController extends Controller
 
         if ($draftBlogCount > 0) {
             $needsAttention[] = [
-                'message' => $draftBlogCount.' '.\Illuminate\Support\Str::plural('draft blog post', $draftBlogCount).' unpublished',
+                'message' => $draftBlogCount.' '.Str::plural('draft blog post', $draftBlogCount).' unpublished',
                 'link' => route('admin.blogs.index'),
                 'type' => 'warning',
             ];
@@ -88,7 +90,7 @@ class DashboardController extends Controller
 
         if ($noGithub > 0) {
             $needsAttention[] = [
-                'message' => $noGithub.' '.\Illuminate\Support\Str::plural('project', $noGithub).' missing a GitHub link',
+                'message' => $noGithub.' '.Str::plural('project', $noGithub).' missing a GitHub link',
                 'link' => route('admin.projects.index'),
                 'type' => 'warning',
             ];
@@ -97,13 +99,13 @@ class DashboardController extends Controller
         if ($projectsByStatus['in-progress'] > 0) {
             $count = $projectsByStatus['in-progress'];
             $needsAttention[] = [
-                'message' => $count.' '.\Illuminate\Support\Str::plural('project', $count).' in progress',
+                'message' => $count.' '.Str::plural('project', $count).' in progress',
                 'link' => route('admin.projects.index'),
                 'type' => 'info',
             ];
         }
 
-        $mongoWritable = \App\Support\MongoProbe::writeAvailable();
+        $mongoWritable = MongoProbe::writeAvailable();
 
         return view('admin.dashboard', compact(
             'stats',

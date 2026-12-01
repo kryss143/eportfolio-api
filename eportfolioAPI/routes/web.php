@@ -2,12 +2,13 @@
 
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\AuthController;
-use App\Http\Controllers\Admin\SecurityQuestionController;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExperienceController;
 use App\Http\Controllers\Admin\MetricController;
+use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\SecurityQuestionController;
 use App\Http\Controllers\Admin\SkillController;
 use App\Http\Controllers\Admin\TechSkillController;
 use App\Http\Controllers\Admin\WorkHistoryController;
@@ -43,6 +44,16 @@ Route::middleware(['auth', 'admin', 'security_questions_enrolled'])->prefix('adm
     // Security questions enrollment / change
     Route::get('/security-questions', [SecurityQuestionController::class, 'show'])->name('security-questions.show');
     Route::post('/security-questions', [SecurityQuestionController::class, 'store'])->name('security-questions.store');
+
+    // Profile
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
+    Route::get('/profile/show', [ProfileController::class, 'show'])->name('profile.show');
+    Route::get('/profile/edit', [ProfileController::class, 'show'])->name('profile.edit');
+    Route::get('/profile/index', [ProfileController::class, 'show'])->name('profile.index');
+    Route::get('/profile/create', [ProfileController::class, 'show'])->name('profile.create');
+    Route::match(['post', 'put', 'patch'], '/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::match(['post', 'put', 'patch'], '/profile/update', [ProfileController::class, 'update'])->name('profile.update-alt');
+    Route::match(['post', 'put', 'patch'], '/profile/store', [ProfileController::class, 'update'])->name('profile.store');
 
     // Dashboard
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
