@@ -41,8 +41,8 @@
             @endif
 
             @if (session('status'))
-                <div class="mb-4 p-3 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 text-sm">
-                    <p>{{ session('status') }}</p>
+                <div class="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2">
+                    <x-toast>{{ session('status') }}</x-toast>
                 </div>
             @endif
 

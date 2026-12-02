@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExperienceController;
 use App\Http\Controllers\Admin\MetricController;
+use App\Http\Controllers\Admin\ProfileCardController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\SecurityQuestionController;
@@ -55,6 +56,10 @@ Route::middleware(['auth', 'admin', 'security_questions_enrolled'])->prefix('adm
     Route::match(['post', 'put', 'patch'], '/profile/update', [ProfileController::class, 'update'])->name('profile.update-alt');
     Route::match(['post', 'put', 'patch'], '/profile/store', [ProfileController::class, 'update'])->name('profile.store');
 
+    // Floating profile-card badge content
+    Route::get('/profile-card/edit', [ProfileCardController::class, 'edit'])->name('profile-card.edit');
+    Route::put('/profile-card', [ProfileCardController::class, 'update'])->name('profile-card.update');
+
     // Dashboard
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -87,4 +92,15 @@ Route::middleware(['auth', 'admin', 'security_questions_enrolled'])->prefix('adm
 
     // Activity log
     Route::get('activity', [ActivityController::class, 'index'])->name('activity.index');
+});
+
+// TEMP-TOAST-PREVIEW: throwaway route used to screenshot the toast, removed after.
+Route::get('/_toast-preview', function () {
+    \Illuminate\Support\Facades\Auth::setUser(new \App\Models\User([
+        'name' => 'Preview Admin',
+        'email' => 'preview@example.com',
+        'is_admin' => true,
+    ]));
+    session()->flash('success', 'Profile card updated.');
+    return app(\App\Http\Controllers\Admin\DashboardController::class)->index();
 });

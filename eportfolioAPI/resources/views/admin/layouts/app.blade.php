@@ -28,6 +28,18 @@
 <body class="h-full bg-gray-100 font-sans text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
 
+    {{-- Transient flash toasts: bottom right, clear of the header, auto-dismiss after 5s or via the X. --}}
+    @if (session('success') || session('error'))
+        <div class="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2">
+            @if (session('success'))
+                <x-toast>{{ session('success') }}</x-toast>
+            @endif
+            @if (session('error'))
+                <x-toast tone="error">{{ session('error') }}</x-toast>
+            @endif
+        </div>
+    @endif
+
     {{-- Root Alpine state: drawer (under lg) + dark mode. --}}
     <div x-data="{
             drawer: false,
@@ -74,6 +86,13 @@
                         {{ $item['label'] }}
                     </a>
                 @endforeach
+
+                <p class="px-3 pb-1 pt-4 text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">Presentation</p>
+                <a href="{{ route('admin.profile-card.edit') }}" @click="drawer = false" aria-current="{{ request()->routeIs('admin.profile-card.*') ? 'page' : 'false' }}"
+                    class="flex items-center gap-2.5 rounded-lg px-3 py-2 {{ request()->routeIs('admin.profile-card.*') ? 'bg-indigo-50 font-medium text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5' }}">
+                    <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.964 0a9 9 0 10-11.964 0m11.964 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15.75 9a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+                    Profile Card
+                </a>
 
                 <p class="px-3 pb-1 pt-4 text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">System</p>
                 @foreach ([['route' => 'admin.activity.index', 'routeIs' => 'admin.activity.*', 'label' => 'Activity', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />']] as $item)
@@ -142,19 +161,6 @@
                         <button type="button" @click="hidden = true; sessionStorage.setItem('mockBannerHidden', '1')" aria-label="Dismiss" class="rounded p-1 hover:bg-amber-100 dark:hover:bg-amber-500/20">
                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                         </button>
-                    </div>
-                @endif
-
-                @if (session('success'))
-                    <div role="status" class="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300">
-                        <svg class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        {{ session('success') }}
-                    </div>
-                @endif
-                @if (session('error'))
-                    <div role="alert" class="flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-500/25 dark:bg-red-500/10 dark:text-red-300">
-                        <svg class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>
-                        {{ session('error') }}
                     </div>
                 @endif
 
