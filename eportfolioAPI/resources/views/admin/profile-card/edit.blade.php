@@ -31,16 +31,16 @@
                 <span x-text="statusLabel">Working</span>
             </span>
 
+            <div class="inline-flex flex-col rounded-xl border border-gray-200 bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-900">
+                <span class="mb-1 text-xs font-medium text-gray-500 dark:text-gray-400">Tech Stack</span>
+                <template x-for="word in words" :key="word">
+                    <span class="text-base font-medium leading-tight text-gray-900 dark:text-gray-100" x-text="word"></span>
+                </template>
+            </div>
+
             <span class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 dark:border-gray-700 dark:bg-gray-900">
                 <span class="text-lg font-semibold text-sky-600 tabular-nums dark:text-sky-300" x-text="years !== null && years !== '' ? years + '+' : '—'"></span>
                 <span class="text-xs text-gray-500 dark:text-gray-400">Years Experience</span>
-            </span>
-
-            <span class="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 dark:border-gray-700 dark:bg-gray-900">
-                <span class="text-xs text-gray-500 dark:text-gray-400">Tech Stack</span>
-                <template x-for="word in words" :key="word">
-                    <span class="rounded bg-gray-100 px-1.5 py-0.5 text-xs text-cyan-700 dark:bg-gray-800 dark:text-cyan-300" x-text="word"></span>
-                </template>
             </span>
         </div>
     </div>
