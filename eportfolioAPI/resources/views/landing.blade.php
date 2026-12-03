@@ -51,8 +51,8 @@
                 $profileCardBadge = isset($profileCard) && $profileCard ? $profileCard->statusBadge() : ['label' => 'Working', 'dot' => 'bg-red-400'];
                 $profileCardLabel = isset($profileCard) && $profileCard ? $profileCard->statusLabel() : 'Working';
             @endphp
-            <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-indigo-400 text-xs font-medium mb-6">
-                <span class="w-1.5 h-1.5 rounded-full {{ $profileCardBadge['dot'] }} {{ $profileCardBadge['dot'] === 'bg-emerald-400' ? 'animate-pulse motion-reduce:animate-none' : '' }}"></span>
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-[#1E222B] border border-gray-600/60 rounded-full text-white text-sm font-medium mb-6">
+                <span class="w-2 h-2 rounded-full {{ $profileCardBadge['dot'] }} {{ $profileCardBadge['dot'] === 'bg-emerald-400' ? 'animate-pulse motion-reduce:animate-none' : '' }}"></span>
                 {{ $profileCardLabel }}
             </div>
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
