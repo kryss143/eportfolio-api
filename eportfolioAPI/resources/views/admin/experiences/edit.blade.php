@@ -28,27 +28,21 @@
             <div class="grid grid-cols-3 gap-4">
                 <div>
                     <label for="yearsOfExperience" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Years</label>
-                    <input type="number" id="yearsOfExperience" name="yearsOfExperience" value="{{ old('yearsOfExperience', $experience->yearsOfExperience) }}" min="0" required
-                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('yearsOfExperience') aria-invalid="true" aria-describedby="yearsOfExperience-error" @enderror>
-                    @error('yearsOfExperience')
-                        <p id="yearsOfExperience-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
-                    @enderror
+                    <div x-data="{ yearsOfExperience: @js(old('yearsOfExperience', $experience->yearsOfExperience)) }">
+                        <x-years-of-experience name="yearsOfExperience" id="yearsOfExperience" model="yearsOfExperience" :value="old('yearsOfExperience', $experience->yearsOfExperience)" min="0" required />
+                    </div>
                 </div>
                 <div>
                     <label for="soloProjects" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Solo</label>
-                    <input type="number" id="soloProjects" name="soloProjects" value="{{ old('soloProjects', $experience->soloProjects) }}" min="0" required
-                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('soloProjects') aria-invalid="true" aria-describedby="soloProjects-error" @enderror>
-                    @error('soloProjects')
-                        <p id="soloProjects-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
-                    @enderror
+                    <div x-data="{ soloProjects: @js(old('soloProjects', $experience->soloProjects)) }">
+                        <x-number-input name="soloProjects" id="soloProjects" model="soloProjects" :value="old('soloProjects', $experience->soloProjects)" min="0" required />
+                    </div>
                 </div>
                 <div>
                     <label for="collabProjects" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Collab</label>
-                    <input type="number" id="collabProjects" name="collabProjects" value="{{ old('collabProjects', $experience->collabProjects) }}" min="0" required
-                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('collabProjects') aria-invalid="true" aria-describedby="collabProjects-error" @enderror>
-                    @error('collabProjects')
-                        <p id="collabProjects-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
-                    @enderror
+                    <div x-data="{ collabProjects: @js(old('collabProjects', $experience->collabProjects)) }">
+                        <x-number-input name="collabProjects" id="collabProjects" model="collabProjects" :value="old('collabProjects', $experience->collabProjects)" min="0" required />
+                    </div>
                 </div>
             </div>
         </div>

@@ -27,13 +27,9 @@
                 @enderror
             </div>
             <div class="grid grid-cols-2 gap-4">
-                <div>
+                <div x-data="{ value: @js(old('value')) }">
                     <label for="value" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Value <span class="text-red-500">*</span></label>
-                    <input type="number" id="value" name="value" value="{{ old('value') }}" min="0" required
-                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('value') aria-invalid="true" aria-describedby="value-error" @enderror>
-                    @error('value')
-                        <p id="value-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
-                    @enderror
+                    <x-number-input name="value" id="value" model="value" :value="old('value')" min="0" required />
                 </div>
                 <div>
                     <label for="suffix" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Suffix</label>

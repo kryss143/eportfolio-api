@@ -54,16 +54,9 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
+                <div x-data="{ status: @js(old('status')), statusOpen: false }">
                     <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status <span class="text-red-500">*</span></label>
-                    <select id="status" name="status" required
-                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('status') aria-invalid="true" aria-describedby="status-error" @enderror>
-                        <option value="built" {{ old('status') === 'built' ? 'selected' : '' }}>Built</option>
-                        <option value="in-progress" {{ old('status') === 'in-progress' ? 'selected' : '' }}>In Progress</option>
-                    </select>
-                    @error('status')
-                        <p id="status-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
-                    @enderror
+                    <x-dropdown name="status" id="status" model="status" open="statusOpen" :value="old('status')" :options="['built' => 'Built', 'in-progress' => 'In Progress']" required />
                 </div>
                 <div class="flex items-end">
                     <label class="flex items-center gap-2 cursor-pointer">
@@ -71,13 +64,9 @@
                         <span class="text-sm text-gray-700 dark:text-gray-300">Featured project</span>
                     </label>
                 </div>
-                <div>
+                <div x-data="{ priority: @js(old('priority', 0)), priorityOpen: false }">
                     <label for="priority" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Homepage Priority</label>
-                    <input type="number" id="priority" name="priority" value="{{ old('priority', 0) }}" min="0"
-                        class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500" @error('priority') aria-invalid="true" aria-describedby="priority-error" @enderror>
-                    @error('priority')
-                        <p id="priority-error" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
-                    @enderror
+                    <x-number-input name="priority" id="priority" model="priority" :value="old('priority', 0)" min="0" />
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Lower numbers appear first on the homepage. Leave blank for no priority.</p>
                 </div>
             </div>

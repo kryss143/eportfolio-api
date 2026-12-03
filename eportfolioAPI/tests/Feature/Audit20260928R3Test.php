@@ -91,7 +91,7 @@ class Audit20260928R3Test extends TestCase
         $this->actingAs($admin)
             ->get("/admin/projects/{$project->id}/edit")
             ->assertOk()
-            ->assertSee('value="built" selected', false);
+            ->assertSee("status = 'built'", false);
     }
 
     // ------------------------------------------------------------------
