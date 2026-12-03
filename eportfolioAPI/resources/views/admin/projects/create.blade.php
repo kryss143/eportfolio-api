@@ -58,11 +58,11 @@
                     <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status <span class="text-red-500">*</span></label>
                     <x-dropdown name="status" id="status" model="status" open="statusOpen" :value="old('status')" :options="['built' => 'Built', 'in-progress' => 'In Progress']" required />
                 </div>
-                <div class="flex items-end">
-                    <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" name="featured" value="1" {{ old('featured') ? 'checked' : '' }} class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                        <span class="text-sm text-gray-700 dark:text-gray-300">Featured project</span>
-                    </label>
+                <div>
+                    <p class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" aria-hidden="true">&nbsp;</p>
+                    <div class="flex items-center h-[38px]">
+                        <x-checkbox name="featured" :checked="(bool) old('featured')" label="Featured project" />
+                    </div>
                 </div>
                 <div x-data="{ priority: @js(old('priority', 0)), priorityOpen: false }">
                     <label for="priority" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Homepage Priority</label>

@@ -52,10 +52,7 @@
                 </div>
 
                 <div class="flex items-center justify-between">
-                    <div class="flex items-center">
-                        <input type="checkbox" id="remember" name="remember" class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
-                        <label for="remember" class="ml-2 text-sm text-gray-600 dark:text-gray-400">Remember me</label>
-                    </div>
+                    <x-checkbox name="remember" label="Remember me" label-class="text-sm text-gray-600 dark:text-gray-400" />
                     <a href="{{ route('admin.password.request') }}" class="text-sm text-indigo-600 dark:text-indigo-400 underline">Forgot password?</a>
                 </div>
 
