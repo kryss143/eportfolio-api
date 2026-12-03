@@ -47,9 +47,13 @@
     {{-- Hero --}}
     <section class="min-h-screen flex items-center justify-center px-6 pt-14">
         <div class="max-w-3xl text-center">
+            @php
+                $profileCardBadge = isset($profileCard) && $profileCard ? $profileCard->statusBadge() : ['label' => 'Working', 'dot' => 'bg-red-400'];
+                $profileCardLabel = isset($profileCard) && $profileCard ? $profileCard->statusLabel() : 'Working';
+            @endphp
             <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-indigo-400 text-xs font-medium mb-6">
-                <span class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-pulse motion-reduce:animate-none"></span>
-                Available for opportunities
+                <span class="w-1.5 h-1.5 rounded-full {{ $profileCardBadge['dot'] }} {{ $profileCardBadge['dot'] === 'bg-emerald-400' ? 'animate-pulse motion-reduce:animate-none' : '' }}"></span>
+                {{ $profileCardLabel }}
             </div>
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
                 Building full-stack<br>

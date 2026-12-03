@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\BlogController;
 use App\Http\Controllers\Api\V1\ExperienceController;
 use App\Http\Controllers\Api\V1\MetricController;
+use App\Http\Controllers\Api\V1\ProfileCardController;
 use App\Http\Controllers\Api\V1\ProjectController;
 use App\Http\Controllers\Api\V1\SkillController;
 use App\Http\Controllers\Api\V1\TechSkillController;
@@ -16,6 +17,9 @@ Route::prefix('v1')->group(function () {
     Route::get('/experiences', [ExperienceController::class, 'index']);
 
     Route::get('/metrics', [MetricController::class, 'index']);
+
+    Route::get('/profile-cards', [ProfileCardController::class, 'index']);
+    Route::get('/profile-card', [ProfileCardController::class, 'show']);
 
     Route::get('/projects', [ProjectController::class, 'index']);
     Route::get('/projects/{id}', [ProjectController::class, 'show']);

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Blog;
 use App\Models\Experience;
 use App\Models\Metric;
+use App\Models\ProfileCard;
 use App\Models\Project;
 use App\Models\Skill;
 use App\Models\TechSkill;
@@ -27,6 +28,7 @@ class LandingController extends Controller
         // queries are now wrapped so any connection failure degrades to mock
         // data exactly like the public API does.
         $hasContent = false;
+        $profileCard = null;
 
         if (MongoProbe::available()) {
             try {
@@ -40,10 +42,15 @@ class LandingController extends Controller
                 $experience = Experience::first()?->toArray();
                 $skills = Skill::first()?->toArray();
 
+                // The hero availability badge mirrors the admin-managed
+                // profile card's Status and Company fields.
+                $profileCard = ProfileCard::singleton();
+
                 $hasContent = count($projects) > 0 || count($blogs) > 0 || count($techSkills) > 0;
             } catch (ConnectionException|AuthenticationException|MongoRuntimeException $e) {
                 MongoProbe::flush();
                 $hasContent = false;
+                $profileCard = null;
             }
         }
 
@@ -62,11 +69,25 @@ class LandingController extends Controller
             $techSkills = MockDataService::get('tech_skills');
             $experience = MockDataService::get('experiences')[0] ?? null;
             $skills = MockDataService::get('skills')[0] ?? null;
+
+            // Degraded fallback mirrors the migration's default profile card
+            // so the hero badge stays honest when Mongo is unreachable, but
+            // never clobber a profile card that was loaded from a live DB.
+            if ($profileCard === null) {
+                $profileCard = new ProfileCard([
+                    'status' => ProfileCard::STATUS_WORKING,
+                    'company' => null,
+                    'techStack' => [],
+                    'experienceYears' => isset($experience['yearsOfExperience'])
+                        ? (int) $experience['yearsOfExperience']
+                        : null,
+                ]);
+            }
         }
 
         // Group tech skills by category
         $groupedSkills = collect($techSkills)->groupBy('category');
 
-        return view('landing', compact('projects', 'blogs', 'metrics', 'techSkills', 'experience', 'skills', 'groupedSkills'));
+        return view('landing', compact('projects', 'blogs', 'metrics', 'techSkills', 'experience', 'skills', 'groupedSkills', 'profileCard'));
     }
 }
