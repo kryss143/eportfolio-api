@@ -7,7 +7,6 @@ use App\Models\Project;
 use App\Services\MockDataService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
 {
@@ -93,7 +92,9 @@ class ProjectController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('projects', 'public');
+            $file = $request->file('image');
+            $mime = $file->getMimeType() ?: 'image/png';
+            $validated['image'] = 'data:'.$mime.';base64,'.base64_encode((string) file_get_contents($file->getRealPath()));
         }
 
         $validated['featured'] = $request->boolean('featured');
@@ -135,11 +136,9 @@ class ProjectController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            // Delete old image
-            if ($project->image && Storage::disk('public')->exists($project->image)) {
-                Storage::disk('public')->delete($project->image);
-            }
-            $validated['image'] = $request->file('image')->store('projects', 'public');
+            $file = $request->file('image');
+            $mime = $file->getMimeType() ?: 'image/png';
+            $validated['image'] = 'data:'.$mime.';base64,'.base64_encode((string) file_get_contents($file->getRealPath()));
         }
 
         $validated['featured'] = $request->boolean('featured');
@@ -154,10 +153,6 @@ class ProjectController extends Controller
     {
         if ($redirect = $this->denyWhenMongoDown('admin.projects.index')) {
             return $redirect;
-        }
-
-        if ($project->image && Storage::disk('public')->exists($project->image)) {
-            Storage::disk('public')->delete($project->image);
         }
 
         $project->delete();
@@ -197,9 +192,6 @@ class ProjectController extends Controller
         $deleted = 0;
 
         foreach ($projects as $project) {
-            if ($project->image && Storage::disk('public')->exists($project->image)) {
-                Storage::disk('public')->delete($project->image);
-            }
             $deleted += $project->delete() ? 1 : 0;
         }
 

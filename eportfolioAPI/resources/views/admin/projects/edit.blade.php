@@ -103,7 +103,11 @@
             <div class="flex items-center gap-4">
                 <label for="image" class="group relative block w-16 h-16 cursor-pointer">
                     @if ($project->image)
-                        <img src="{{ Storage::disk('public')->url($project->image) }}" alt="Current image" class="w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-gray-700">
+                        @if (str_starts_with((string) $project->image, 'data:') || str_starts_with((string) $project->image, 'http'))
+                            <img src="{{ $project->image }}" alt="Current image" class="w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-gray-700">
+                        @else
+                            <img src="{{ Storage::disk('public')->url($project->image) }}" alt="Current image" class="w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-gray-700">
+                        @endif
                     @else
                         <span class="flex w-16 h-16 items-center justify-center rounded-lg bg-gray-100 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400 border border-gray-200 dark:border-gray-700">
                             No image
