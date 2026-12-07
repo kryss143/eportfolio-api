@@ -73,7 +73,12 @@ class ProfileCard extends Model
      */
     public function statusLabel(): string
     {
+        // "Open for Work" is the status option; once the company is dropped the
+        // badge reads "Open to Work" (e.g. on the landing hero).
         $label = $this->statusBadge()['label'];
+        if ($this->status === self::STATUS_OPEN_FOR_WORK) {
+            $label = 'Open to Work';
+        }
         $company = is_string($this->company) ? trim($this->company) : '';
 
         return $company === '' ? $label : "{$label} at {$company}";

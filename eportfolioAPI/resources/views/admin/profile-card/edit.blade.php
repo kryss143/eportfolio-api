@@ -11,14 +11,14 @@
             return this.status === 'open_for_work' ? 'bg-emerald-400' : 'bg-red-400';
         },
         get statusLabel() {
-            const label = this.status === 'open_for_work' ? 'Open for Work' : 'Working';
+            const label = this.status === 'open_for_work' ? 'Open to Work' : 'Working';
             const company = (this.company ?? '').trim();
             return company === '' ? label : `${label} at ${company}`;
         },
         get words() {
             return this.stack.filter(word => word.trim() !== '');
         }
-    }">
+    }" x-effect="if (status === 'open_for_work') company = null">
     <div class="mb-6">
         <h1 class="text-2xl font-semibold">Profile Card</h1>
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">The floating badges shown over your portfolio photo.</p>
@@ -63,7 +63,8 @@
                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Controls the colour of the status bullet — green for available, red for employed.</p>
             </div>
 
-            <div>
+            {{-- Company only applies while Working: x-show="status === 'working'" (also x-show="status !== 'open_for_work'") --}}
+            <div x-show="status === 'working'" x-cloak>
                 <label for="company" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Company</label>
                 <input type="text" id="company" name="company" maxlength="60"
                     x-model="company"

@@ -68,6 +68,12 @@ class ProfileCardController extends Controller
             'experienceYears' => ['nullable', 'integer', 'min:0', 'max:60'],
         ]);
 
+        // When open for work, the company is no longer relevant — drop it so
+        // the badge reads "Open to Work" instead of "Open to Work at …".
+        if ($validated['status'] === ProfileCard::STATUS_OPEN_FOR_WORK) {
+            $validated['company'] = null;
+        }
+
         ProfileCard::singleton()->update($validated);
 
         return redirect()->route('admin.profile-card.edit')
