@@ -47,8 +47,8 @@ class ProfileCardController extends Controller
             return $redirect;
         }
 
-        // Blank rows in the four tech-stack inputs should not count towards
-        // the four-word limit (or fail the required rule).
+        // Blank rows in the tech-stack inputs should not count towards
+        // the word limit (or fail the required rule).
         $request->merge([
             'techStack' => collect($request->input('techStack', []))
                 ->map(fn ($word) => is_string($word) ? trim($word) : $word)
@@ -63,7 +63,7 @@ class ProfileCardController extends Controller
                 ProfileCard::STATUS_OPEN_FOR_WORK,
             ])],
             'company' => ['nullable', 'string', 'max:60'],
-            'techStack' => ['required', 'array', 'min:1', 'max:4'],
+            'techStack' => ['required', 'array', 'min:1', 'max:20'],
             'techStack.*' => ['required', 'string', 'max:30'],
             'experienceYears' => ['nullable', 'integer', 'min:0', 'max:60'],
         ]);

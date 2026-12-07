@@ -129,36 +129,50 @@
         <div class="rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 p-5 space-y-4">
             <h2 class="text-sm font-semibold border-b border-gray-200 dark:border-gray-700 pb-2">Technologies & Metrics</h2>
 
-            <fieldset>
+            <fieldset x-data="{ technologies: {{ Js::from(old('technologies', $project->technologies ?: [''])) }} }">
                 <legend class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Technologies</legend>
                 <div class="space-y-2">
-                    @foreach (old('technologies', $project->technologies ?? []) as $i => $tech)
-                        <input type="text" name="technologies[]" value="{{ $tech }}" {{ $i === 0 ? 'required' : '' }}
-                            aria-label="Technology {{ $i + 1 }}"
-                            placeholder="Technology name"
-                            class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
-                    @endforeach
-                    @if (count(old('technologies', $project->technologies ?? [])) === 0)
-                        <input type="text" name="technologies[]" required aria-label="Technology 1" placeholder="e.g. React"
-                            class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
-                    @endif
+                    <template x-for="(tech, index) in technologies" :key="index">
+                        <div class="flex items-start gap-2">
+                            <input type="text" :name="'technologies[' + index + ']'" x-model="technologies[index]" :required="index === 0"
+                                :aria-label="'Technology ' + (index + 1)"
+                                placeholder="Technology name"
+                                class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" @click="technologies.splice(index, 1)" x-show="technologies.length > 1"
+                                class="mt-1 shrink-0 rounded-lg p-2 text-gray-500 dark:text-gray-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10" aria-label="Remove technology">
+                                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                            </button>
+                        </div>
+                    </template>
                 </div>
+                <button type="button" @click="technologies.push('')" aria-label="Add another technology"
+                    class="mt-2 inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                    Add technology
+                </button>
             </fieldset>
 
-            <fieldset>
+            <fieldset x-data="{ metrics: {{ Js::from(old('metrics', $project->metrics ?: [''])) }} }">
                 <legend class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Metrics</legend>
                 <div class="space-y-2">
-                    @foreach (old('metrics', $project->metrics ?? []) as $i => $metric)
-                        <input type="text" name="metrics[]" value="{{ $metric }}" {{ $i === 0 ? 'required' : '' }}
-                            aria-label="Metric {{ $i + 1 }}"
-                            placeholder="Key metric or highlight"
-                            class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
-                    @endforeach
-                    @if (count(old('metrics', $project->metrics ?? [])) === 0)
-                        <input type="text" name="metrics[]" required aria-label="Metric 1" placeholder="e.g. Full CRUD across 3 entity types"
-                            class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
-                    @endif
+                    <template x-for="(metric, index) in metrics" :key="index">
+                        <div class="flex items-start gap-2">
+                            <input type="text" :name="'metrics[' + index + ']'" x-model="metrics[index]" :required="index === 0"
+                                :aria-label="'Metric ' + (index + 1)"
+                                placeholder="Key metric or highlight"
+                                class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" @click="metrics.splice(index, 1)" x-show="metrics.length > 1"
+                                class="mt-1 shrink-0 rounded-lg p-2 text-gray-500 dark:text-gray-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10" aria-label="Remove metric">
+                                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                            </button>
+                        </div>
+                    </template>
                 </div>
+                <button type="button" @click="metrics.push('')" aria-label="Add another metric"
+                    class="mt-2 inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                    Add metric
+                </button>
             </fieldset>
         </div>
 

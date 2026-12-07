@@ -5,7 +5,7 @@
         status: @js(old('status', $profileCard->status ?? \App\Models\ProfileCard::STATUS_WORKING)),
         statusOpen: false,
         company: @js(old('company', $profileCard->company ?? '')),
-        stack: @js(array_pad(array_slice(old('techStack', $profileCard->techStack ?? []), 0, 4), 4, '')),
+        stack: @js(array_values(old('techStack', $profileCard->techStack ?? [])) ?: ['']),
         years: @js(old('experienceYears', $profileCard->experienceYears)),
         get dotClass() {
             return this.status === 'open_for_work' ? 'bg-emerald-400' : 'bg-red-400';
@@ -78,22 +78,34 @@
 
             <fieldset>
                 <legend class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tech Stack</legend>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    @for ($i = 0; $i < 4; $i++)
-                        <input type="text" name="techStack[]" maxlength="30"
-                            x-model="stack[{{ $i }}]"
-                            aria-label="Tech stack item {{ $i + 1 }}"
-                            placeholder="e.g. {{ ['React', 'TypeScript', 'Node.js', 'PostgreSQL'][$i] }}"
-                            class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
-                    @endfor
+                <div class="space-y-2">
+                    <template x-for="(item, index) in stack" :key="index">
+                        <div class="flex items-start gap-2">
+                            <input type="text" :name="'techStack[' + index + ']'" maxlength="30"
+                                x-model="stack[index]"
+                                :required="index === 0"
+                                :aria-label="'Tech stack item ' + (index + 1)"
+                                placeholder="e.g. React"
+                                class="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" @click="stack.splice(index, 1)" x-show="stack.length > 1"
+                                class="mt-1 shrink-0 rounded-lg p-2 text-gray-500 dark:text-gray-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10" aria-label="Remove tech stack item">
+                                <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                            </button>
+                        </div>
+                    </template>
                 </div>
+                <button type="button" @click="stack.push('')" aria-label="Add another tech stack item"
+                    class="mt-2 inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                    Add technology
+                </button>
                 @error('techStack')
                     <p class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
                 @enderror
                 @error('techStack.*')
                     <p class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
                 @enderror
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Up to four words. Blank rows are ignored.</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Blank rows are ignored.</p>
             </fieldset>
 
             <div>

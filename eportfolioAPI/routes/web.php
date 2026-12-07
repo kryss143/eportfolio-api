@@ -14,6 +14,8 @@ use App\Http\Controllers\Admin\SkillController;
 use App\Http\Controllers\Admin\TechSkillController;
 use App\Http\Controllers\Admin\WorkHistoryController;
 use App\Http\Controllers\LandingController;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('home');
@@ -96,11 +98,12 @@ Route::middleware(['auth', 'admin', 'security_questions_enrolled'])->prefix('adm
 
 // TEMP-TOAST-PREVIEW: throwaway route used to screenshot the toast, removed after.
 Route::get('/_toast-preview', function () {
-    \Illuminate\Support\Facades\Auth::setUser(new \App\Models\User([
+    Auth::setUser(new User([
         'name' => 'Preview Admin',
         'email' => 'preview@example.com',
         'is_admin' => true,
     ]));
     session()->flash('success', 'Profile card updated.');
-    return app(\App\Http\Controllers\Admin\DashboardController::class)->index();
+
+    return app(DashboardController::class)->index();
 });

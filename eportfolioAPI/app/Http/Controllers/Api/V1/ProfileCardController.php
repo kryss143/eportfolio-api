@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ProfileCardResource;
 use App\Models\ProfileCard;
+use App\Support\DegradedMode;
 use App\Support\MongoProbe;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -36,7 +37,7 @@ class ProfileCardController extends Controller
             $card = ProfileCard::singleton();
         } catch (ConnectionException|AuthenticationException|MongoRuntimeException $e) {
             MongoProbe::flush();
-            \App\Support\DegradedMode::mark();
+            DegradedMode::mark();
 
             $card = new ProfileCard([
                 'status' => ProfileCard::STATUS_WORKING,
