@@ -107,13 +107,14 @@
                         // this repo, so only emit an <img> when the file is really there.
                         // The gradient plate is the honest fallback, never a broken image.
                         $shot = $project['image'] ?? null;
-                        $shotPath = $shot ? ltrim(preg_replace('#^\./#', '', $shot), '/') : null;
-                        $hasShot = $shotPath && file_exists(public_path($shotPath));
+                        $isDataOrUrl = $shot && (str_starts_with((string) $shot, 'data:') || str_starts_with((string) $shot, 'http'));
+                        $shotPath = $shot && ! $isDataOrUrl ? ltrim(preg_replace('#^\./#', '', $shot), '/') : null;
+                        $hasShot = $isDataOrUrl || ($shotPath && file_exists(public_path($shotPath)));
                     @endphp
                     <div class="group bg-gray-900/50 border border-gray-800 rounded-2xl overflow-hidden hover:border-gray-700 transition-colors reveal">
                         <div class="h-48 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 flex items-center justify-center relative overflow-hidden">
                             @if ($hasShot)
-                                <img src="{{ asset($shotPath) }}" alt="{{ $project['title'] }} screenshot"
+                                <img src="{{ $isDataOrUrl ? $shot : asset($shotPath) }}" alt="{{ $project['title'] }} screenshot"
                                     class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async">
                             @else
                                 <div class="text-4xl font-bold text-gray-600" aria-hidden="true">{{ substr($project['title'], 0, 1) }}</div>
