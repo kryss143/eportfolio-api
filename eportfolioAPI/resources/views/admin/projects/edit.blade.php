@@ -104,22 +104,23 @@
                 <label for="image" class="group relative block w-16 h-16 cursor-pointer">
                     @if ($project->image)
                         @if (str_starts_with((string) $project->image, 'data:') || str_starts_with((string) $project->image, 'http'))
-                            <img src="{{ $project->image }}" alt="Current image" class="w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-gray-700">
+                            <img id="image-preview" src="{{ $project->image }}" alt="Current image" class="w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-gray-700">
                         @else
-                            <img src="{{ Storage::disk('public')->url($project->image) }}" alt="Current image" class="w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-gray-700">
+                            <img id="image-preview" src="{{ Storage::disk('public')->url($project->image) }}" alt="Current image" class="w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-gray-700">
                         @endif
                     @else
-                        <span class="flex w-16 h-16 items-center justify-center rounded-lg bg-gray-100 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400 border border-gray-200 dark:border-gray-700">
+                        <span id="image-placeholder" class="flex w-16 h-16 items-center justify-center rounded-lg bg-gray-100 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400 border border-gray-200 dark:border-gray-700">
                             No image
                         </span>
+                        <img id="image-preview" src="" alt="Selected image" class="hidden w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-gray-700">
                     @endif
                     <span class="absolute inset-0 flex items-center justify-center rounded-lg bg-black/50 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
                         Change
                     </span>
                 </label>
-                <div>
-                    <p class="text-sm font-medium">{{ $project->image ? 'Current image' : 'Project image' }}</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">Hover to upload</p>
+                <div class="min-w-0">
+                    <p id="image-name" class="text-sm font-medium truncate">{{ $project->image ? 'Current image' : 'Project image' }}</p>
+                    <p id="image-meta" class="text-xs text-gray-500 dark:text-gray-400">Hover to upload</p>
                 </div>
             </div>
 
@@ -192,4 +193,34 @@
         @method('DELETE')
     </form>
 </div>
+
+<script>
+    (function () {
+        const input = document.getElementById('image');
+        const preview = document.getElementById('image-preview');
+        const placeholder = document.getElementById('image-placeholder');
+        const nameEl = document.getElementById('image-name');
+        const metaEl = document.getElementById('image-meta');
+        if (!input) return;
+        input.addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (!file) return;
+            if (preview) {
+                const url = URL.createObjectURL(file);
+                preview.src = url;
+                preview.classList.remove('hidden');
+            }
+            if (placeholder) {
+                placeholder.classList.add('hidden');
+            }
+            if (nameEl) {
+                nameEl.textContent = file.name;
+            }
+            if (metaEl) {
+                const kb = Math.round(file.size / 1024);
+                metaEl.textContent = (file.type || 'image') + ' · ' + kb + ' KB';
+            }
+        });
+    })();
+</script>
 @endsection
