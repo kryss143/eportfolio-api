@@ -1,10 +1,7 @@
 # syntax=docker/dockerfile:1
 
-# --- Base image: PHP 8.3 FPM Alpine (runtime + build deps) ---
-# FPM, not CLI: the container must serve concurrent requests from a worker
-# pool. The CLI image only ships `php artisan serve`, which reset connections
-# under load in production.
-FROM php:8.3-fpm-alpine AS base
+# --- Base image: PHP 8.3 Alpine (runtime + build deps) ---
+FROM php:8.3.36-cli-alpine AS base
 
 # Install system deps required by Laravel, Composer, and the MongoDB/Redis
 # PHP extensions (the ones your composer.json/lockfile expects).
