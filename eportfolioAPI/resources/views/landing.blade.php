@@ -169,7 +169,7 @@
         <div class="max-w-6xl mx-auto">
             <div class="mb-12">
                 <h2 class="text-3xl font-bold">Skills & Technologies</h2>
-                <p class="text-gray-400 mt-2">Tools and technologies I work with.</p>
+                <p class="text-gray-300 mt-2">Tools and technologies I work with.</p>
             </div>
 
             @if ($skills)
@@ -193,10 +193,10 @@
                     @foreach (['proficient' => 'Proficient', 'familiar' => 'Familiar', 'authentication' => 'Authentication', 'architecture' => 'Architecture', 'toolsPlatforms' => 'Tools & Platforms', 'practices' => 'Practices', 'ai' => 'AI Tools'] as $key => $label)
                         @if (count($skills[$key] ?? []) > 0)
                             <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-5">
-                                <h3 class="text-sm font-semibold text-indigo-400 mb-3">{{ $label }}</h3>
+                                <h3 class="text-sm font-semibold text-gray-200 mb-3">{{ $label }}</h3>
                                 <div class="flex flex-wrap gap-1.5">
                                     @foreach ($skills[$key] as $skill)
-                                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-gray-800 text-gray-300 text-xs rounded-md">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-gray-800 text-gray-300 text-xs rounded-full">
                                             <svg class="size-3 shrink-0 text-indigo-400/80" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">{!! $skillIcon($skill) !!}</svg>
                                             {{ $skill }}
                                         </span>
@@ -215,10 +215,10 @@
             {{-- Tech skill icons --}}
             @if ($groupedSkills->count() > 0)
                 <div class="mt-12">
-                    <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-6">Tech Stack</h3>
+                    <h3 class="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-6">Tech Stack</h3>
                     @foreach ($groupedSkills as $category => $catSkills)
                         <div class="mb-6">
-                            <h4 class="text-xs text-gray-400 uppercase tracking-wider mb-3 capitalize">{{ $category }}</h4>
+                            <h4 class="text-xs text-gray-300 uppercase tracking-wider mb-3 capitalize">{{ $category }}</h4>
                             <div class="flex flex-wrap gap-3">
                                 @foreach ($catSkills as $skill)
                                     @php
@@ -230,7 +230,7 @@
                                     @endphp
                                     <div class="flex items-center gap-2 px-3 py-2 bg-gray-900/50 border border-gray-800 rounded-lg hover:border-gray-700 transition-colors">
                                         @if ($logo && file_exists(public_path($logo)))
-                                            <img src="{{ asset($logo) }}" alt="" class="w-5 h-5" onerror="this.style.display='none'">
+                                            <img src="{{ asset($logo) }}" alt="" class="w-5 h-5" loading="lazy" decoding="async" onerror="this.style.display='none'">
                                         @endif
                                         <span class="text-sm text-gray-300">{{ $skill['label'] }}</span>
                                     </div>
