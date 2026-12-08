@@ -197,7 +197,7 @@
                                 <div class="flex flex-wrap gap-2">
                                     @foreach ($skills[$key] as $skill)
                                         <span class="inline-flex items-center gap-2 px-3 py-1 bg-gray-800 text-gray-300 text-sm rounded-full">
-                                            <svg class="size-4 shrink-0 text-indigo-400/80" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">{!! $skillIcon($skill) !!}</svg>
+                                            <svg class="size-4 shrink-0 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">{!! $skillIcon($skill) !!}</svg>
                                             {{ $skill }}
                                         </span>
                                     @endforeach
