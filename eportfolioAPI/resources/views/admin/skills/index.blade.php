@@ -33,12 +33,12 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             @foreach (['proficient' => 'Proficient', 'familiar' => 'Familiar', 'authentication' => 'Authentication', 'architecture' => 'Architecture', 'toolsPlatforms' => 'Tools & Platforms', 'practices' => 'Practices', 'ai' => 'AI Tools'] as $category => $label)
                 @if (count($skills->{$category} ?? []) > 0)
-                    <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-5">
-                        <h3 class="text-base font-semibold text-gray-200 mb-3">{{ $label }}</h3>
+                    <div class="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+                        <h3 class="text-base font-semibold text-gray-900 dark:text-gray-200 mb-3">{{ $label }}</h3>
                         <div class="flex flex-wrap gap-2">
                             @foreach ($skills->{$category} as $skill)
-                                <span class="inline-flex items-center gap-2 px-3 py-1 bg-gray-800 text-gray-300 text-sm rounded-full">
-                                    <svg class="size-4 shrink-0 text-indigo-400/80" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">{!! $skillIcon($skill) !!}</svg>
+                                <span class="inline-flex items-center gap-2 px-3 py-1 bg-gray-100 text-gray-800 text-sm rounded-full dark:bg-gray-700 dark:text-gray-300">
+                                    <svg class="size-4 shrink-0 text-indigo-500 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">{!! $skillIcon($skill) !!}</svg>
                                     {{ $skill }}
                                 </span>
                             @endforeach
