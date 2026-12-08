@@ -189,7 +189,7 @@
                         };
                     };
                 @endphp
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     @foreach (['proficient' => 'Proficient', 'familiar' => 'Familiar', 'authentication' => 'Authentication', 'architecture' => 'Architecture', 'toolsPlatforms' => 'Tools & Platforms', 'practices' => 'Practices', 'ai' => 'AI Tools'] as $key => $label)
                         @if (count($skills[$key] ?? []) > 0)
                             <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-5">
